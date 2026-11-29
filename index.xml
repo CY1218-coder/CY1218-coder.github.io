@@ -12,7 +12,46 @@
         <pubDate>Sun, 01 Nov 2026 20:50:49 +0800</pubDate>
         
         <guid>https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/</guid>
-        <description></description>
+        <description>&lt;hr&gt;
+&lt;h2 id=&#34;认识-redis&#34;&gt;认识 Redis
+&lt;/h2&gt;&lt;h3 id=&#34;什么是-redis&#34;&gt;什么是 Redis？
+&lt;/h3&gt;&lt;p&gt;　　Redis 是一种基于内存的数据库，对数据的读写操作都是在内存中完成，因此读写速度非常快，常用于缓存，消息队列、分布式锁等场景。&lt;br&gt;
+　　Redis 提供了多种数据类型来支持不同的业务场景，比如 String(字符串)、Hash(哈希)、List (列表)、Set(集合)、Zset(有序集合)、Bitmaps（位图）、HyperLogLog（基数统计）、GEO（地理信息）、Stream（流），并且对数据类型的操作都是原子性的，因为执行命令由单线程负责的，不存在并发竞争的问题。&lt;br&gt;
+　　除此之外，Redis 还支持事务、持久化、Lua 脚本、多种集群方案（主从复制模式、哨兵模式、切片群模式）、发布/订阅模式，内存淘汰机制、过期删除机制等等。&lt;br&gt;&lt;/p&gt;
+&lt;h3 id=&#34;为什么选择-redis-而不是其他的缓存&#34;&gt;为什么选择 Redis 而不是其他的缓存？
+&lt;/h3&gt;&lt;p&gt;主要是因为 Redis 具备 高性能 和 高并发 两种特性。&lt;br&gt;
+1、Redis 具备高性能&lt;br&gt;
+　　假如用户第一次访问 MySQL 中的某些数据。这个过程会比较慢，因为是从硬盘上读取的。将该用户访问的数据缓存在 Redis 中，这样下一次再访问这些数据的时候就可以直接从缓存中获取了，操作 Redis 缓存就是直接操作内存，所以速度相当快。&lt;br&gt;
+　　如果 MySQL 中的对应数据改变的之后，同步改变 Redis 缓存中相应的数据即可，不过这里会有 Redis 和 MySQL 双写一致性的问题，后面我们会提到。&lt;br&gt;
+2、Redis 具备高并发&lt;br&gt;
+　　单台设备的 Redis 的 QPS（Query Per Second，每秒钟处理完请求的次数） 是 MySQL 的 10 倍，Redis 单机的 QPS 能轻松破 10w，而 MySQL 单机的 QPS 很难破 1w。&lt;br&gt;
+　　所以，直接访问 Redis 能够承受的请求是远远大于直接访问 MySQL 的，所以我们可以考虑把数据库中的部分数据转移到缓存中去，这样用户的一部分请求会直接到缓存这里而不用经过数据库。&lt;br&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;redis-数据结构&#34;&gt;Redis 数据结构
+&lt;/h2&gt;&lt;h3 id=&#34;string&#34;&gt;String
+&lt;/h3&gt;&lt;h3 id=&#34;list&#34;&gt;List
+&lt;/h3&gt;&lt;h3 id=&#34;hash&#34;&gt;Hash
+&lt;/h3&gt;&lt;h3 id=&#34;set&#34;&gt;Set
+&lt;/h3&gt;&lt;h3 id=&#34;zset&#34;&gt;Zset
+&lt;/h3&gt;&lt;h3 id=&#34;bitmap&#34;&gt;BitMap
+&lt;/h3&gt;&lt;h3 id=&#34;hyperloglog&#34;&gt;HyperLogLog
+&lt;/h3&gt;&lt;h3 id=&#34;geo&#34;&gt;GEO
+&lt;/h3&gt;&lt;h3 id=&#34;stream&#34;&gt;Stream
+&lt;/h3&gt;&lt;hr&gt;
+&lt;p&gt;你在项目中一般使用 Redis 来做什么？为什么选择 Redis 而不是其他的缓存
+Redis 支持哪些数据类型？请介绍它们的特点和适用场景
+Redis 是单线程的，为什么它的性能还那么高
+Redis 的持久化机制有哪些，RDB 和 AOF 的优缺点
+Redis 的过期键删除策略是怎样的？如果内存满了怎么办？
+什么是缓存穿透、缓存击穿和缓存雪崩？它们有什么区别？如何解决？
+如何保证缓存与数据库的双写一致性？你在项目中是如何做的？
+什么是大 Key 和热 key，分别讲一下，有什么危害？如何处理
+如何使用 Redis 实现一个简单的消息队列
+Redis 主从复制原理
+Redis 哨兵机制了解么？它解决了什么问题
+Redis 集群模式是如何实现数据分片的
+为什么 Redis 6.0 之后引入了多线程？一定比单线程快吗&lt;/p&gt;
+</description>
         </item>
         <item>
         <title>MySQL核心知识</title>
@@ -113,7 +152,19 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;　　&lt;/span&gt;&lt;span class=&#34;err&#34;&gt;分页参数&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;h3 id=&#34;执行一条-sql-select语句期间发生了什么&#34;&gt;执行一条 SQL select语句，期间发生了什么？
+&lt;/div&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129002.png&#34;
+	width=&#34;1376&#34;
+	height=&#34;415&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129002_hu8733323749804839749.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129002_hu17842203930791704417.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;331&#34;
+		data-flex-basis=&#34;795px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;h3 id=&#34;执行一条-sql-select语句期间发生了什么&#34;&gt;执行一条 SQL select语句，期间发生了什么？
 &lt;/h3&gt;&lt;p&gt;1.　连接器：建立连接，管理连接、校验用户身份；&lt;br&gt;
 2.　查询缓存：查询语句如果命中查询缓存则直接返回，否则继续往下执行。MySQL 8.0 已删除该模块；&lt;br&gt;
 3.　解析 SQL，通过解析器对 SQL 查询语句进行词法分析、语法分析，然后构建语法树，方便后续模块读取表名、字段、语句类型；&lt;br&gt;
@@ -133,8 +184,6 @@
 		data-flex-basis=&#34;418px&#34;
 	
 &gt;&lt;/p&gt;
-&lt;h3 id=&#34;执行一条-sql-update语句期间发生了什么&#34;&gt;执行一条 SQL update语句，期间发生了什么？
-&lt;/h3&gt;&lt;p&gt;略&lt;/p&gt;
 &lt;h3 id=&#34;mysql中一行记录是如何存储的&#34;&gt;MySQL中一行记录是如何存储的？
 &lt;/h3&gt;&lt;p&gt;我们每创建一个 database（数据库）都会在 /var/lib/mysql/ 目录里面创建一个以 database 为名的目录，然后保存表结构和表数据的文件都会存放在这个目录里。&lt;br&gt;
 然后，我们进入 /var/lib/mysql/my_test 目录，可以看到共有三个文件：db.opt　t_xxx.frm　t_xxx.ibd&lt;br&gt;
@@ -2465,12 +2514,144 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
 　　binlog 用于备份恢复、主从复制。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;如果不小心把整个数据库的数据被删除了，怎么恢复数据？&lt;br&gt;
 　　不可以使用 redo log 文件恢复，只能使用 binlog 文件恢复。因为 redo log 文件是循环写，是会边写边擦除日志的，只记录未被刷入磁盘的数据的物理日志，已经刷入磁盘的数据都会从 redo log 文件里擦除。binlog 文件保存的是全量的日志，也就是保存了所有数据变更的情况，理论上只要记录在 binlog 上的数据，都可以恢复，所以如果不小心整个数据库的数据被删除了，得用 binlog 文件恢复数据。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;主从复制的实现方法&lt;/p&gt;
-&lt;p&gt;binlog什么时候刷盘&lt;/p&gt;
-&lt;p&gt;update 语句的执行过程&lt;/p&gt;
-&lt;p&gt;update为什么要两阶段提交，讲一下两阶段提交的过程&lt;/p&gt;
-&lt;p&gt;提交时异常重启会发生什么问题&lt;/p&gt;
-&lt;p&gt;MySQL的I/O很高，如何优化&lt;/p&gt;
+&lt;p&gt;主从复制的概述：&lt;br&gt;
+　　主从复制是指将主数据库的DDL 和 DML 操作通过二进制日志传到从库服务器中，然后在从库上对这些日志重新执行（也叫重做），从而使得从库和主库的数据保持同步。MySQL支持一台主库同时向多台从库进行复制，从库同时也可以作为其他从服务器的主库，实现链状复制。&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;主从复制的优点：&lt;br&gt;
+　　1、主库出现问题，可以快速切换到从库提供服务。&lt;br&gt;
+　　2、实现读写分离，降低主库的访问压力。&lt;br&gt;
+　　3、可以在从库中执行备份，以避免备份期间影响主库服务。&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;主从复制是如何实现？&lt;br&gt;
+　　MySQL 的主从复制依赖于 binlog，记录 MySQL 上的所有变化并以二进制形式保存在磁盘上。复制的过程就是将 binlog 中的数据从主库传输到从库上。这个过程一般是异步的，主库上执行事务操作的线程不会等待复制 binlog 的线程同步完成。&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129001.png&#34;
+	width=&#34;2110&#34;
+	height=&#34;874&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129001_hu4378176900731498118.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129001_hu16323804927918341099.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;241&#34;
+		data-flex-basis=&#34;579px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;　　MySQL 集群的主从复制过程梳理成 3 个阶段：&lt;br&gt;
+　　　　写入 Binlog：主库写 binlog 日志，提交事务，并更新本地存储数据。&lt;br&gt;
+　　　　同步 Binlog：把 binlog 复制到所有从库上，每个从库把 binlog 写到暂存日志中。&lt;br&gt;
+　　　　回放 Binlog：回放 binlog，并更新存储引擎中的数据。&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;　　具体详细过程如下：&lt;br&gt;
+　　　　MySQL 主库在收到客户端提交事务的请求之后，会先写入 binlog，再提交事务，更新存储引擎中的数据，事务提交完成后，返回给客户端 操作成功 的响应。&lt;br&gt;
+　　　　从库会创建一个专门的 I/O 线程，连接主库的 log dump 线程，来接收主库的 binlog 日志，再把 binlog 信息写入 relay log 的中继日志里，再返回给主库 复制成功 的响应。&lt;br&gt;
+　　　　从库会创建一个用于回放 binlog 的线程，去读 relay log 中继日志，然后回放 binlog 更新存储引擎中的数据，最终实现主从的数据一致性。&lt;br&gt;
+　　　　在完成主从复制之后，你就可以在写数据时只写主库，在读数据时只读从库，这样即使写请求会锁表或者锁记录，也不会影响读请求的执行。&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;MySQL 主从复制有哪些模型？&lt;br&gt;
+　　1、同步复制：MySQL 主库提交事务的线程要等待所有从库的复制成功响应，才返回客户端结果。这种方式在实际项目中，基本上没法用，原因有两个：一是性能很差，因为要复制到所有节点才返回响应；二是可用性也很差，主库和所有从库任何一个数据库出问题，都会影响业务。&lt;br&gt;
+　　2、异步复制（默认模型）：MySQL 主库提交事务的线程并不会等待 binlog 同步到各从库，就返回客户端结果。这种模式一旦主库宕机，数据就会发生丢失。&lt;br&gt;
+　　3、半同步复制：MySQL 5.7 版本之后增加的一种复制方式，介于两者之间，事务线程不用等待所有的从库复制成功响应，只要一部分复制成功响应回来就行，比如一主二从的集群，只要数据成功复制到任意一个从库上，主库的事务线程就可以返回给客户端。这种半同步复制的方式，兼顾了异步复制和同步复制的优点，即使出现主库宕机，至少还有一个从库有最新的数据，不存在数据丢失的风险。&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;从库是不是越多越好？&lt;br&gt;
+　　不是的。因为从库数量增加，从库连接上来的 I/O 线程也比较多，主库也要创建同样多的 log dump 线程来处理复制的请求，对主库资源消耗比较高，同时还受限于主库的网络带宽。在实际使用中，一个主库一般跟 2～3 个从库（1 套数据库，1 主 2 从 1 备主），这就是一主多从的 MySQL 集群结构。&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;binlog 什么时候刷盘？&lt;br&gt;
+　　事务执行过程中，先把日志写到 binlog cache（Server 层的 cache），事务提交的时候，再把 binlog cache 写到 binlog 文件中。一个事务的 binlog 是不能被拆开的，因此无论这个事务有多大（比如有很多条语句），也要保证一次性写入。这是因为有一个线程只能同时有一个事务在执行的设定，所以每当执行一个 begin/start transaction 的时候，就会默认提交上一个事务，这样如果一个事务的 binlog 被拆开的时候，在备库执行就会被当做多个事务分段执行，这样破坏了原子性，是有问题的。&lt;br&gt;
+　　MySQL 给每个线程分配了一片内存用于缓冲 binlog ，该内存叫 binlog cache，参数 binlog_cache_size 用于控制单个线程内 binlog cache 所占内存的大小。如果超过了这个参数规定的大小，就要暂存到磁盘。&lt;br&gt;
+　　在事务提交的时候，执行器把 binlog cache 里的完整事务写入到 binlog 文件中，并清空 binlog cache。&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129003.png&#34;
+	width=&#34;1326&#34;
+	height=&#34;850&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129003_hu5505317206423618587.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129003_hu13766955865422578839.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;156&#34;
+		data-flex-basis=&#34;374px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;虽然每个线程有自己 binlog cache，但是最终都写到同一个 binlog 文件：&lt;br&gt;
+　　write，把日志写入到 binlog 文件，但是并没有把数据持久化到磁盘，因为数据还缓存在文件系统的 page cache 里，write 的写入速度还是比较快的，因为不涉及磁盘 I/O。&lt;br&gt;
+　　fsync，将数据持久化到磁盘的操作，这里就会涉及磁盘 I/O，所以频繁的 fsync 会导致磁盘的 I/O 升高。&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;MySQL 提供一个 sync_binlog 参数来控制数据库的 binlog 刷到磁盘上的频率：&lt;br&gt;
+　　sync_binlog = 0，每次提交事务都只 write，不 fsync，后续交由操作系统决定何时将数据持久化到磁盘&lt;br&gt;
+　　sync_binlog = 1，每次提交事务都会 write，然后马上执行 fsync&lt;br&gt;
+　　sync_binlog = N(N&amp;gt;1)，每次提交事务都 write，但累积 N 个事务后才 fsync&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;　　MySQL 中系统默认的设置是 sync_binlog = 0，也就是不做任何强制性的磁盘刷新指令，这时候的性能是最好的，但是风险也是最大的。因为一旦主机发生异常重启，还没持久化到磁盘的数据就会丢失。&lt;br&gt;
+　　当 sync_binlog 设置为 1 的时候，是最安全但是性能损耗最大的设置。因为当设置为 1 的时候，即使主机发生异常重启，最多丢失一个事务的 binlog，而已经持久化到磁盘的数据就不会有影响，不过就是对写入性能影响太大。&lt;br&gt;
+　　如果能容少量事务的 binlog 日志丢失的风险，为了提高写入的性能，一般会 sync_binlog 设置为 100~1000 中的某个数值。&lt;br&gt;&lt;/p&gt;
+&lt;h3 id=&#34;执行一条-sql-update语句期间发生了什么&#34;&gt;执行一条 SQL update语句，期间发生了什么？
+&lt;/h3&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sql&#34; data-lang=&#34;sql&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;update&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;n&#34;&gt;t_user&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;k&#34;&gt;set&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;n&#34;&gt;name&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;Jack&amp;#39;&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;k&#34;&gt;where&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;n&#34;&gt;id&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;1、执行器负责具体执行，会调用存储引擎的接口，通过主键索引树搜索获取 id = 1 这一行记录：&lt;br&gt;
+　　如果 id=1 这一行所在的数据页本来就在 buffer pool 中，就直接返回给执行器更新；&lt;br&gt;
+　　如果记录不在 buffer pool，将数据页从磁盘读入到 buffer pool，返回记录给执行器。&lt;br&gt;
+2、执行器得到聚簇索引记录后，会看一下更新前的记录和更新后的记录是否一样：&lt;br&gt;
+　　如果一样的话就不进行后续更新流程；&lt;br&gt;
+　　如果不一样的话就把更新前的记录和更新后的记录都当作参数传给 InnoDB 层，让 InnoDB 真正的执行更新记录的操作；&lt;br&gt;
+3、开启事务，InnoDB 层更新记录前，首先要记录相应的 undo log，因为这是更新操作，需要把被更新的列的旧值记下来，也就是要生成一条 undo log，undo log 会写入 Buffer Pool 中的 Undo 页面，不过在内存修改该 Undo 页面后，需要记录对应的 redo log。&lt;br&gt;
+4、InnoDB 层开始更新记录，会先更新内存（同时标记为脏页），然后将记录写到 redo log 里面，这个时候更新就算完成了。为了减少磁盘 I/O，不会立即将脏页写入磁盘，后续由后台线程选择一个合适的时机将脏页写入到磁盘。这就是 WAL 技术，MySQL 的写操作并不是立刻写到磁盘上，而是先写 redo 日志，然后在合适的时间再将修改的行数据写到磁盘上。&lt;br&gt;
+5、至此，一条记录更新完了。&lt;br&gt;
+6、在一条更新语句执行完成后，然后开始记录该语句对应的 binlog，此时记录的 binlog 会被保存到 binlog cache，并没有刷新到硬盘上的 binlog 文件，在事务提交时才会统一将该事务运行过程中的所有 binlog 刷新到硬盘。&lt;br&gt;
+7、事务提交（为了方便说明，这里不说组提交的过程，只说两阶段提交）：&lt;br&gt;
+　　prepare 阶段：将 redo log 对应的事务状态设置为 prepare，然后将 redo log 刷新到硬盘；&lt;br&gt;
+　　commit 阶段：将 binlog 刷新到磁盘，接着调用引擎的提交事务接口，将 redo log 状态设置为 commit（将事务设置为 commit 状态后，刷入到磁盘 redo log 文件）；&lt;br&gt;
+8、至此，一条更新语句执行完成。&lt;br&gt;&lt;/p&gt;
+&lt;h4 id=&#34;update为什么要两阶段提交&#34;&gt;update为什么要两阶段提交？
+&lt;/h4&gt;&lt;p&gt;事务提交后，redo log 和 binlog 都要持久化到磁盘，但是这两个是独立的逻辑，可能出现半成功的状态，造成两份日志之间的逻辑不一致。假设 id = 1 这行数据的字段 name 的值原本是 &amp;lsquo;Lucy&amp;rsquo;，然后执行 update t_user set name = &amp;lsquo;Jack&amp;rsquo; where id = 1; 如果在持久化 redo log 和 binlog 两个日志的过程中，出现了半成功状态，那么就有两种情况：&lt;br&gt;
+　　如果在将 redo log 刷入到磁盘之后，MySQL 突然宕机了，而 binlog 还没有来得及写入。 MySQL 重启后，通过 redo log 能将 Buffer Pool 中 id = 1 这行数据的 name 字段恢复到新值 Jack，但是 binlog 里面没有记录这条更新语句，在主从架构中，binlog 会被复制到从库，由于 binlog 丢失了这条更新语句，从库的这一行 name 字段是旧值 Lucy，与主库的值不一致性；&lt;br&gt;
+　　如果在将 binlog 刷入到磁盘之后，MySQL 突然宕机了，而 redo log 还没有来得及写入。 由于 redo log 还没写，崩溃恢复以后这个事务无效，所以 id = 1 这行数据的 name 字段还是旧值 Lucy，而 binlog 里面记录了这条更新语句，在主从架构中，binlog 会被复制到从库，从库执行了这条更新语句，那么这一行 name 字段是新值 Jack，与主库的值不一致性；&lt;br&gt;
+　　在持久化 redo log 和 binlog 这两份日志的时候，如果出现半成功的状态，就会造成主从环境的数据不一致性。这是因为 redo log 影响主库的数据，binlog 影响从库的数据，所以 redo log 和 binlog 必须保持一致才能保证主从数据一致。&lt;br&gt;
+　　MySQL 为了避免出现两份日志之间的逻辑不一致的问题，使用了 两阶段提交 来解决，两阶段提交其实是分布式事务一致性协议，它可以保证多个逻辑操作要不全部成功，要不全部失败，不会出现半成功的状态。&lt;br&gt;
+　　两阶段提交把单个事务的提交拆分成了 2 个阶段，分别是 准备（Prepare）阶段 和 提交（Commit）阶段，每个阶段都由协调者（Coordinator）和参与者（Participant）共同完成。&lt;br&gt;
+　　注意，不要把提交（Commit）阶段和 commit 语句混淆了，commit 语句执行的时候，会包含提交（Commit）阶段。&lt;br&gt;&lt;/p&gt;
+&lt;h4 id=&#34;两阶段提交的过程是怎样的&#34;&gt;两阶段提交的过程是怎样的？
+&lt;/h4&gt;&lt;p&gt;　　在 MySQL 的 InnoDB 存储引擎中，开启 binlog 的情况下，MySQL 会同时维护 binlog 日志与 InnoDB 的 redo log，为了保证这两个日志的一致性，MySQL 使用了内部 XA 事务（也有外部 XA 事务，跟本文不相关，暂时不介绍），内部 XA 事务由 binlog 作为协调者，存储引擎是参与者。&lt;br&gt;
+　　当客户端执行 commit 语句或者在自动提交的情况下，MySQL 内部开启一个 XA 事务，分两阶段来完成 XA 事务的提交，如下图：&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129004.png&#34;
+	width=&#34;1762&#34;
+	height=&#34;1156&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129004_hu16997161185275242609.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129004_hu1060543371096268396.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;152&#34;
+		data-flex-basis=&#34;365px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;事务的提交过程有两个阶段，就是将 redo log 的写入拆成了两个步骤：prepare 和 commit，中间再穿插写入 binlog，具体如下：&lt;br&gt;
+　　prepare 阶段：将 XID（内部 XA 事务的 ID）写入到 redo log，同时将 redo log 对应的事务状态设置为 prepare，然后将 redo log 持久化到磁盘（innodb_flush_log_at_trx_commit = 1 的作用）。&lt;br&gt;
+　　commit 阶段：把 XID 写入到 binlog，然后将 binlog 持久化到磁盘（sync_binlog = 1 的作用），接着调用引擎的提交事务接口，将 redo log 状态设置为 commit，此时该状态并不需要持久化到磁盘，只需要 write 到文件系统的 page cache 中就够了，因为只要 binlog 写磁盘成功，就算 redo log 的状态还是 prepare 也没有关系，一样会被认为事务已经执行成功。&lt;br&gt;&lt;/p&gt;
+&lt;h4 id=&#34;两阶段提交有什么问题&#34;&gt;两阶段提交有什么问题？
+&lt;/h4&gt;&lt;p&gt;两阶段提交虽然保证了两个日志文件的数据一致性，但是性能很差，主要有两个方面的影响：&lt;br&gt;
+　　磁盘 I/O 次数高：对于 双 1 配置，每个事务提交都会进行两次 fsync（刷盘），一次是 redo log 刷盘，另一次是 binlog 刷盘。&lt;br&gt;
+　　锁竞争激烈：两阶段提交虽然能够保证 单事务 两个日志的内容一致，但在 多事务 的情况下，却不能保证两者的提交顺序一致，因此，在两阶段提交的流程基础上，还需要加一个锁来保证提交的原子性，从而保证多事务的情况下，两个日志的提交顺序一致。&lt;br&gt;&lt;/p&gt;
+&lt;h4 id=&#34;在两阶段提交的不同时刻mysql-异常重启会出现什么现象&#34;&gt;在两阶段提交的不同时刻，MySQL 异常重启会出现什么现象？
+&lt;/h4&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129005.png&#34;
+	width=&#34;1748&#34;
+	height=&#34;1130&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129005_hu16588295787499979188.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129005_hu15011740083801865708.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;154&#34;
+		data-flex-basis=&#34;371px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;　　不管是时刻 A（redo log 已经写入磁盘，binlog 还没写入磁盘），还是时刻 B（redo log 和 binlog 都已经写入磁盘，还没写入 commit 标识）崩溃，此时的 redo log 都处于 prepare 状态。&lt;br&gt;
+　　在 MySQL 重启后会按顺序扫描 redo log 文件，碰到处于 prepare 状态的 redo log，就拿着 redo log 中的 XID 去 binlog 查看是否存在此 XID：&lt;br&gt;
+　　　　如果 binlog 中没有当前内部 XA 事务的 XID，说明 redolog 完成刷盘，但是 binlog 还没有刷盘，则回滚事务。 对应时刻 A 崩溃恢复的情况。&lt;br&gt;
+　　　　如果 binlog 中有当前内部 XA 事务的 XID，说明 redolog 和 binlog 都已经完成了刷盘，则提交事务。 对应时刻 B 崩溃恢复的情况。&lt;br&gt;
+　　可以看到，对于处于 prepare 阶段的 redo log，即可以提交事务，也可以回滚事务，这取决于是否能在 binlog 中查找到与 redo log 相同的 XID，如果有就提交事务，如果没有就回滚事务。 这样就可以保证 redo log 和 binlog 这两份日志的一致性了。&lt;br&gt;
+　　所以说，两阶段提交是以 binlog 写成功为事务提交成功的标识，因为 binlog 写成功了，就意味着能在 binlog 中查找到与 redo log 相同的 XID。&lt;br&gt;&lt;/p&gt;
+&lt;h3 id=&#34;mysql-磁盘io很高如何优化&#34;&gt;MySQL 磁盘I/O很高，如何优化？
+&lt;/h3&gt;&lt;p&gt;　　事务在提交的时候，需要将 binlog 和 redo log 持久化到磁盘，那么如果出现 MySQL 磁盘 I/O 很高的现象，我们可以通过控制以下参数，来 延迟 binlog 和 redo log 刷盘的时机，从而降低磁盘 I/O 的频率：&lt;br&gt;
+　　设置组提交的两个参数：binlog_group_commit_sync_delay 和 binlog_group_commit_sync_no_delay_count 参数，延迟 binlog 刷盘的时机，从而减少 binlog 的刷盘次数。这个方法是基于 额外的故意等待 来实现的，因此可能会增加语句的响应时间，但即使 MySQL 进程中途挂了，也没有丢失数据的风险，因为 binlog 早被写入到 page cache 了，只要系统没有宕机，缓存在 page cache 里的 binlog 就会被持久化到磁盘。&lt;br&gt;
+　　将 sync_binlog 设置为大于 1 的值（一般为 100~1000），表示每次提交事务都 write，但累积 N 个事务后才 fsync，相当于延迟了 binlog 刷盘的时机。但是这样做的风险是，主机掉电时会丢 N 个事务的 binlog 日志。&lt;br&gt;
+　　将 innodb_flush_log_at_trx_commit 设置为 2。表示每次事务提交时，都只是缓存在 redo log buffer 里的 redo log 写到 redo log 文件，注意写入到 redo log 文件 并不意味着写入到了磁盘，因为操作系统的文件系统中有个 Page Cache，专门用来缓存文件数据的，所以写入 redo log 文件 意味着写入到了操作系统的文件缓存，然后交由操作系统控制持久化到磁盘的时机。但是这样做的风险是，主机掉电的时候会丢数据。&lt;br&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;内存篇&#34;&gt;内存篇
 &lt;/h2&gt;&lt;p&gt;什么是Buffer Pool&lt;/p&gt;
