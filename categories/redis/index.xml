@@ -30,7 +30,20 @@
 &lt;hr&gt;
 &lt;h2 id=&#34;redis-数据结构&#34;&gt;Redis 数据结构
 &lt;/h2&gt;&lt;h3 id=&#34;string&#34;&gt;String
-&lt;/h3&gt;&lt;h3 id=&#34;list&#34;&gt;List
+&lt;/h3&gt;&lt;p&gt;　　String 是最基本的 key-value 结构，key 是唯一标识，value 是具体的值，value 其实不仅是字符串，也可以是数字（整数或浮点数），value 最多可以容纳的数据长度是 512M。&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261130001.png&#34;
+	width=&#34;2258&#34;
+	height=&#34;772&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261130001_hu4787332770151598927.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261130001_hu9375590172455735683.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;292&#34;
+		data-flex-basis=&#34;701px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;h3 id=&#34;list&#34;&gt;List
 &lt;/h3&gt;&lt;h3 id=&#34;hash&#34;&gt;Hash
 &lt;/h3&gt;&lt;h3 id=&#34;set&#34;&gt;Set
 &lt;/h3&gt;&lt;h3 id=&#34;zset&#34;&gt;Zset
