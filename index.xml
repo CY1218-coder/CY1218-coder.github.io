@@ -12,7 +12,7 @@
         <pubDate>Sun, 01 Nov 2026 20:50:49 +0800</pubDate>
         
         <guid>https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/</guid>
-        <description>&lt;hr&gt;
+        <description>&lt;img src="https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/cover.png" alt="Featured image of post Redis核心知识" /&gt;&lt;hr&gt;
 &lt;h2 id=&#34;认识-redis&#34;&gt;认识 Redis
 &lt;/h2&gt;&lt;h3 id=&#34;什么是-redis&#34;&gt;什么是 Redis？
 &lt;/h3&gt;&lt;p&gt;　　Redis 是一种基于内存的数据库，对数据的读写操作都是在内存中完成，因此读写速度非常快，常用于缓存，消息队列、分布式锁等场景。&lt;br&gt;
@@ -72,7 +72,7 @@ Redis 集群模式是如何实现数据分片的
         <pubDate>Thu, 01 Oct 2026 21:32:35 +0800</pubDate>
         
         <guid>https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/</guid>
-        <description>&lt;hr&gt;
+        <description>&lt;img src="https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/cover.png" alt="Featured image of post MySQL核心知识" /&gt;&lt;hr&gt;
 &lt;h2 id=&#34;基础篇&#34;&gt;基础篇
 &lt;/h2&gt;&lt;h3 id=&#34;增删改查的语法&#34;&gt;增删改查的语法
 &lt;/h3&gt;&lt;p&gt;增：&lt;/p&gt;
@@ -2702,7 +2702,7 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
         <pubDate>Mon, 31 Aug 2026 10:10:00 +0800</pubDate>
         
         <guid>https://CY1218-coder.github.io/p/leetcodehot/</guid>
-        <description>&lt;h2 id=&#34;数学&#34;&gt;数学
+        <description>&lt;img src="https://CY1218-coder.github.io/p/leetcodehot/cover.png" alt="Featured image of post LeetCodeHot" /&gt;&lt;h2 id=&#34;数学&#34;&gt;数学
 &lt;/h2&gt;&lt;h3 id=&#34;470-用-rand7-实现-rand10&#34;&gt;[470] 用 Rand7() 实现 Rand10()
 &lt;/h3&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
@@ -12401,8 +12401,7 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
         <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
         
         <guid>https://CY1218-coder.github.io/resume/</guid>
-        <description>&lt;p&gt;This is a test page for i18n support.&lt;/p&gt;
-&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://CY1218-coder.github.io/resume.pdf&#34; &gt;下载 PDF 简历&lt;/a&gt;&lt;/p&gt;
+        <description>&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://CY1218-coder.github.io/%e8%94%a1%e8%af%91-%e5%8d%97%e4%ba%ac%e9%82%ae%e7%94%b5%e5%a4%a7%e5%ad%a6-AI%e5%ba%94%e7%94%a8%e5%bc%80%e5%8f%91-2029%e5%b1%8a.pdf&#34; &gt;查看我的简历&lt;/a&gt;&lt;/p&gt;
 </description>
         </item>
         <item>
