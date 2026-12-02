@@ -10,7 +10,7 @@
 <meta property='og:description' content="认识 Redis 什么是 Redis？ Redis 是一种基于内存的数据库，对数据的读写操作都是在内存中完成，因此读写速度非常快，常用于缓存，消息队列、分布式锁等场景">
 <meta property='og:url' content='https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/'>
 <meta property='og:site_name' content='CY1218-coder'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-11-01T20:50:49&#43;08:00'/><meta property='article:modified_time' content='2026-12-01T19:03:45&#43;08:00'/><meta property='og:image' content='https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/cover.png' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-11-01T20:50:49&#43;08:00'/><meta property='article:modified_time' content='2026-12-02T22:29:35&#43;08:00'/><meta property='og:image' content='https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/cover.png' />
 <meta name="twitter:title" content="Redis核心知识">
 <meta name="twitter:description" content="认识 Redis 什么是 Redis？ Redis 是一种基于内存的数据库，对数据的读写操作都是在内存中完成，因此读写速度非常快，常用于缓存，消息队列、分布式锁等场景"><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/cover.png' />
@@ -343,7 +343,7 @@
 
 
 
-                <time class="article-time--modified" datetime="2026-12-01T19:03:45&#43;08:00">最后更新于 2026-12-01</time>
+                <time class="article-time--modified" datetime="2026-12-02T22:29:35&#43;08:00">最后更新于 2026-12-02</time>
             </div>
         
 
@@ -389,8 +389,196 @@
 		data-flex-basis="701px"
 	
 ></p>
+<p>使用 String 来缓存对象有两种方式：<br>
+　　直接缓存整个对象的 JSON<br></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="n">set</span> <span class="n">user</span><span class="p">:</span><span class="mi">1</span> <span class="s1">&#39;{&#34;name&#34;:&#34;Jack&#34;, &#34;age&#34;:22}&#39;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>　　采用将 key 进行分离为 user:ID:属性，采用 mset 存储，用 mget 获取各属性值</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="n">mset</span> <span class="n">user</span><span class="p">:</span><span class="mi">1</span><span class="p">:</span><span class="n">name</span> <span class="n">xiaolin</span> <span class="n">user</span><span class="p">:</span><span class="mi">1</span><span class="p">:</span><span class="n">age</span> <span class="mi">18</span> <span class="n">user</span><span class="p">:</span><span class="mi">2</span><span class="p">:</span><span class="n">name</span> <span class="n">xiaomei</span> <span class="n">user</span><span class="p">:</span><span class="mi">2</span><span class="p">:</span><span class="n">age</span> <span class="mi">20</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>因为 Redis 处理命令是单线程，所以执行命令的过程是原子的。因此 String 数据类型适合计数场景，比如计算访问次数、点赞、转发、库存数量等。<br></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="c1">-- 初始化文章的阅读量</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">set</span> <span class="n">aritcle</span><span class="p">:</span><span class="n">readcount</span><span class="p">:</span><span class="mi">1001</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="cl"><span class="n">OK</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 阅读量 +1</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">incr</span> <span class="n">aritcle</span><span class="p">:</span><span class="n">readcount</span><span class="p">:</span><span class="mi">1001</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 阅读量 +1</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">incr</span> <span class="n">aritcle</span><span class="p">:</span><span class="n">readcount</span><span class="p">:</span><span class="mi">1001</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">2</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 阅读量 +1</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">incr</span> <span class="n">aritcle</span><span class="p">:</span><span class="n">readcount</span><span class="p">:</span><span class="mi">1001</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">3</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 获取对应文章的阅读量</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">get</span> <span class="n">aritcle</span><span class="p">:</span><span class="n">readcount</span><span class="p">:</span><span class="mi">1001</span>
+</span></span><span class="line"><span class="cl"><span class="s2">&#34;3&#34;</span> 
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>set 命令有个 nx 参数可以实现 key 不存在才插入，可以用它来实现分布式锁：<br>
+　　如果 key 不存在，则显示插入成功，可以用来表示加锁成功；<br>
+　　如果 key 存在，则会显示插入失败，可以用来表示加锁失败。<br>
+一般而言，还会对分布式锁加上过期时间，分布式锁的命令如下：<br></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="n">set</span> <span class="n">lock_key</span> <span class="n">unique_value</span> <span class="n">nx</span> <span class="n">px</span> <span class="mi">10000</span> 
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>lock_key 就是 key 键<br>
+unique_value 是客户端生成的唯一的标识<br>
+nx 代表只在 lock_key 不存在时，才对 lock_key 进行设置操作<br>
+px 10000 表示设置 lock_key 的过期时间为 10000ms，这是为了避免客户端发生异常而无法释放锁<br>
+解锁的过程就是将 lock_key 键删除，但不能乱删，要保证执行操作的客户端就是加锁的客户端。<br>
+所以解锁时，要先判断锁的 unique_value 是否为加锁客户端，是的话，才将 lock_key 键删除。<br>
+可以看到，解锁是有两个操作，这时就需要 lua 脚本来保证解锁的原子性，因为 redis 在执行 lua 脚本时，可以以原子性的方式执行，保证了锁释放操作的原子性。<br></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="c1">-- 释放锁时，先比较 unique_value 是否相等，避免锁的误释放</span>
+</span></span><span class="line"><span class="cl"><span class="kr">if</span> <span class="n">redis.call</span><span class="p">(</span><span class="s2">&#34;get&#34;</span><span class="p">,</span><span class="n">keys</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">==</span> <span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">return</span> <span class="n">redis.call</span><span class="p">(</span><span class="s2">&#34;del&#34;</span><span class="p">,</span><span class="n">keys</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="kr">else</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">return</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="cl"><span class="kr">end</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这样一来，就通过使用 set 命令和 lua 脚本在 redis 单节点上完成了分布式锁的加锁和解锁。<br></p>
+<p>共享 Session 信息：通常我们在开发后台管理系统时，会使用 Session 来保存用户的会话（登录）状态，这些 Session 信息会被保存在服务器端，但这只适用于单系统应用，如果是分布式系统此模式将不再适用。<br>
+例如：用户一的 Session 信息被存储在服务器一，但第二次访问时用户一被分配到服务器二，这个时候服务器并没有用户一的 Session 信息，就会出现需要重复登录的问题，问题在于分布式系统每次会把请求随机分配到不同的服务器。分布式系统单独存储 Session 流程图：<br></p>
+<p><img src="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202001.png"
+	width="1144"
+	height="456"
+	srcset="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202001_hu10354747728855660974.png 480w, /p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202001_hu12822990368557881782.png 1024w"
+	loading="lazy"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="250"
+		data-flex-basis="602px"
+	
+></p>
+<p>因此需要借助 Redis 对这些 Session 信息进行统一的存储和管理，这样无论请求发送到那台服务器，服务器都会去同一个 Redis 获取相关的 Session 信息，这样就解决了分布式系统下 Session 存储的问题。分布式系统使用同一个 Redis 存储 Session 流程图：<br></p>
+<p><img src="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202002.png"
+	width="612"
+	height="614"
+	srcset="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202002_hu6386995322148129261.png 480w, /p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202002_hu2451826747445406108.png 1024w"
+	loading="lazy"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="99"
+		data-flex-basis="239px"
+	
+></p>
 <h3 id="list">List
-</h3><h3 id="hash">Hash
+</h3><p>List 列表是简单的字符串列表，按照插入顺序排序，可以从头部或尾部向 List 列表添加元素。<br>
+列表的最大长度为 2^32 - 1，也即每个列表支持超过 40 亿个元素。<br></p>
+<p><img src="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202003.png"
+	width="1910"
+	height="774"
+	srcset="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202003_hu10182896776305888074.png 480w, /p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202003_hu1548460818134244171.png 1024w"
+	loading="lazy"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="246"
+		data-flex-basis="592px"
+	
+></p>
+<p>基于 List 实现消息队列<br>
+消息队列在存取消息时，必须要满足三个需求：消息保序、处理重复的消息和保证消息可靠性。<br>
+1、如何满足消息保序需求？<br>
+List 本身就是按先进先出的顺序对数据进行存取的，所以，如果使用 List 作为消息队列保存消息的话，就已经能满足消息保序的需求了。<br>
+List 可以使用 lpush + rpop（或者反过来，rpush + lpop）命令实现消息队列。<br></p>
+<p><img src="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202004.png"
+	width="2378"
+	height="498"
+	srcset="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202004_hu16578292710269335514.png 480w, /p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202004_hu1099338907050519889.png 1024w"
+	loading="lazy"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="477"
+		data-flex-basis="1146px"
+	
+></p>
+<p>生产者使用 lpush 将消息插入到队列的头部，如果 key 不存在则会创建一个空的队列再插入消息。<br>
+消费者使用 rpop 依次读取队列的消息，先进先出。<br></p>
+<p>不过，在消费者读取数据时，有一个潜在的性能风险点。在生产者往 List 中写入数据时，List 并不会主动地通知消费者有新消息写入，如果消费者想要及时处理消息，就需要在程序中不停地调用 rpop 命令（比如使用一个 while(1) 循环）。如果有新消息写入，rpop 命令就会返回结果，否则，rpop 命令返回空值，再继续循环。所以，即使没有新消息写入 List，消费者也要不停地调用 rpop 命令，这就会导致消费者程序的 CPU 一直消耗在执行 rpop 命令上，带来不必要的性能损失。<br>
+为了解决这个问题，Redis 提供了 brpop 命令。brpop 命令也称为阻塞式读取，客户端在没有读到队列数据时，自动阻塞，直到有新的数据写入队列，再开始读取新数据。和消费者程序自己不停地调用 rpop 命令相比，这种方式能节省 CPU 开销。<br></p>
+<p><img src="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202005.png"
+	width="2130"
+	height="1218"
+	srcset="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202005_hu14730577675693949847.png 480w, /p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202005_hu10933947041067283441.png 1024w"
+	loading="lazy"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="174"
+		data-flex-basis="419px"
+	
+></p>
+<p>2、如何处理重复的消息？<br>
+消费者要实现重复消息的判断，需要 2 个方面的要求：<br>
+　　每个消息都有一个全局的 ID。<br>
+　　消费者要记录已经处理过的消息的 ID。当收到一条消息后，消费者程序就可以对比收到的消息 ID 和记录的已处理过的消息 ID，来判断当前收到的消息有没有经过处理。如果已经处理过，那么，消费者程序就不再进行处理了。<br></p>
+<p>但是 List 并不会为每个消息生成 ID 号，所以我们需要自行为每个消息生成一个全局唯一 ID，生成之后，我们在用 lpush 命令把消息插入 List 时，需要在消息中包含这个全局唯一 ID。<br>
+例如，我们执行以下命令，就把一条全局 ID 为 111000102、库存量为 99 的消息插入了消息队列：<br></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">lpush</span> <span class="n">mq</span> <span class="s2">&#34;111000102:stock:99&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">1</span> 
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>3、如何保证消息可靠性？<br>
+　　当消费者程序从 List 中读取一条消息后，List 就不会再留存这条消息了。所以，如果消费者程序在处理消息的过程出现了故障或宕机，就会导致消息没有处理完成，那么，消费者程序再次启动后，就没法再次从 List 中读取消息了。为了留存消息，List 类型提供了 brpoplpush 命令，这个命令的作用是让消费者程序从一个 List 中读取消息，同时，Redis 会把这个消息再插入到另一个 List（可以叫作备份 List）留存。这样一来，如果消费者程序读了消息但没能正常处理，等它重启后，就可以从备份 List 中重新读取消息并进行处理了。<br></p>
+<p>List 作为消息队列有什么缺陷？<br>
+　　List 不支持多个消费者消费同一条消息，因为一旦消费者拉取一条消息后，这条消息就从 List 中删除了，无法被其它消费者再次消费。要实现一条消息可以被多个消费者消费，那么就要将多个消费者组成一个消费组，使得多个消费者可以消费同一条消息，但是 List 类型并不支持消费组的实现。<br></p>
+<h3 id="hash">Hash
 </h3><h3 id="set">Set
 </h3><h3 id="zset">Zset
 </h3><h3 id="bitmap">BitMap
