@@ -10,7 +10,7 @@
 <meta property='og:description' content="认识 Redis 什么是 Redis？ Redis 是一种基于内存的数据库，对数据的读写操作都是在内存中完成，因此读写速度非常快，常用于缓存，消息队列、分布式锁等场景">
 <meta property='og:url' content='https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/'>
 <meta property='og:site_name' content='CY1218-coder'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-11-01T20:50:49&#43;08:00'/><meta property='article:modified_time' content='2026-12-02T22:29:35&#43;08:00'/><meta property='og:image' content='https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/cover.png' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-11-01T20:50:49&#43;08:00'/><meta property='article:modified_time' content='2026-12-05T22:54:54&#43;08:00'/><meta property='og:image' content='https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/cover.png' />
 <meta name="twitter:title" content="Redis核心知识">
 <meta name="twitter:description" content="认识 Redis 什么是 Redis？ Redis 是一种基于内存的数据库，对数据的读写操作都是在内存中完成，因此读写速度非常快，常用于缓存，消息队列、分布式锁等场景"><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/cover.png' />
@@ -343,7 +343,7 @@
 
 
 
-                <time class="article-time--modified" datetime="2026-12-02T22:29:35&#43;08:00">最后更新于 2026-12-02</time>
+                <time class="article-time--modified" datetime="2026-12-05T22:54:54&#43;08:00">最后更新于 2026-12-05</time>
             </div>
         
 
@@ -579,10 +579,746 @@ List 可以使用 lpush + rpop（或者反过来，rpush + lpop）命令实现�
 <p>List 作为消息队列有什么缺陷？<br>
 　　List 不支持多个消费者消费同一条消息，因为一旦消费者拉取一条消息后，这条消息就从 List 中删除了，无法被其它消费者再次消费。要实现一条消息可以被多个消费者消费，那么就要将多个消费者组成一个消费组，使得多个消费者可以消费同一条消息，但是 List 类型并不支持消费组的实现。<br></p>
 <h3 id="hash">Hash
-</h3><h3 id="set">Set
-</h3><h3 id="zset">Zset
-</h3><h3 id="bitmap">BitMap
-</h3><h3 id="hyperloglog">HyperLogLog
+</h3><p>Hash 是一个键值对（key - value）集合，适合存储对象。<br>
+其中 value 的形式如：value = [ {field1 , value1} , &hellip; , {fieldN , valueN} ]<br></p>
+<p><img src="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205001.png"
+	width="1060"
+	height="368"
+	srcset="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205001_hu13604697332114443770.png 480w, /p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205001_hu2948176499919337115.png 1024w"
+	loading="lazy"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="288"
+		data-flex-basis="691px"
+	
+></p>
+<p>缓存对象：Hash 类型的（key , field , value）的结构与对象的（id , 属性 , 值）的结构相似，可以用来存储对象。
+以用户信息为例：<br></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="c1">-- 存储一个哈希表uid:1的键值</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">hmset</span> <span class="n">uid</span><span class="p">:</span><span class="mi">1</span> <span class="n">name</span> <span class="n">tom</span> <span class="n">age</span> <span class="mi">15</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 存储一个哈希表uid:2的键值</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">hmset</span> <span class="n">uid</span><span class="p">:</span><span class="mi">2</span> <span class="n">name</span> <span class="n">jerry</span> <span class="n">age</span> <span class="mi">13</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 获取哈希表用户id为1中所有的键值</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">hgetall</span> <span class="n">uid</span><span class="p">:</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;name&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">2</span><span class="p">)</span> <span class="s2">&#34;Tom&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">3</span><span class="p">)</span> <span class="s2">&#34;age&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">4</span><span class="p">)</span> <span class="s2">&#34;15&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><img src="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205002.png"
+	width="922"
+	height="442"
+	srcset="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205002_hu3984150905892352540.png 480w, /p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205002_hu9434494872225482940.png 1024w"
+	loading="lazy"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="208"
+		data-flex-basis="500px"
+	
+></p>
+<p>String + Json 也是存储对象的一种方式，那么存储对象时，到底用 String + json 还是用 Hash 呢？<br>
+一般对象用 String + Json 存储，对象中某些频繁变化的属性可以考虑抽出来用 Hash 类型存储。<br></p>
+<h3 id="set">Set
+</h3><p>Set 类型是一个 <strong>无序并且唯一</strong> 的键值集合，它的存储顺序不会按照插入的先后顺序进行存储。
+一个集合最多可以存储 2^32 - 1 个元素。Set 类型除了支持集合内的增删改查，还支持多个集合取交集、并集、差集。<br></p>
+<p><img src="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205003.png"
+	width="1838"
+	height="850"
+	srcset="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205003_hu2796701400543668489.png 480w, /p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205003_hu5978874239633417754.png 1024w"
+	loading="lazy"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="216"
+		data-flex-basis="518px"
+	
+></p>
+<p>Set 类型和 List 类型的区别如下：<br>
+　　List 可以存储重复元素，Set 只能存储非重复元素。<br>
+　　List 是按照元素的先后顺序存储元素的，而 Set 则是无序方式存储元素的。<br></p>
+<p>点赞：Set 类型可以保证一个用户只能点一个赞。例如：key 是文章 id , value 是用户 id<br></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="c1">-- uid:1、uid:2、uid:3 三个用户分别对 article:1 文章点赞</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- uid:1 用户对文章 article:1 点赞</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">sadd</span> <span class="n">article</span><span class="p">:</span><span class="mi">1</span> <span class="n">uid</span><span class="p">:</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- uid:2 用户对文章 article:1 点赞</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">sadd</span> <span class="n">article</span><span class="p">:</span><span class="mi">1</span> <span class="n">uid</span><span class="p">:</span><span class="mi">2</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- uid:3 用户对文章 article:1 点赞</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">sadd</span> <span class="n">article</span><span class="p">:</span><span class="mi">1</span> <span class="n">uid</span><span class="p">:</span><span class="mi">3</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">1</span> 
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- uid:1 取消了对 article:1 文章点赞</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">srem</span> <span class="n">article</span><span class="p">:</span><span class="mi">1</span> <span class="n">uid</span><span class="p">:</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">1</span> 
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 获取 article:1 文章所有点赞用户</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">smembers</span> <span class="n">article</span><span class="p">:</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;uid:3&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">2</span><span class="p">)</span> <span class="s2">&#34;uid:2&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 获取 article:1 文章的点赞用户数量</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">scard</span> <span class="n">article</span><span class="p">:</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">2</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 判断用户 uid:1 是否对文章 article:1 点赞</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 返回0说明没点赞，返回1则说明点赞了 </span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">sismember</span> <span class="n">article</span><span class="p">:</span><span class="mi">1</span> <span class="n">uid</span><span class="p">:</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">0</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>共同关注：Set 类型支持交集运算，所以可以用来计算共同关注的好友、公众号等。<br>
+例如：key 是用户 id , value 是已关注的公众号的 id<br></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="c1">-- uid:1 用户关注公众号 id 为 5、6、7、8、9</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">sadd</span> <span class="n">uid</span><span class="p">:</span><span class="mi">1</span> <span class="mi">5</span> <span class="mi">6</span> <span class="mi">7</span> <span class="mi">8</span> <span class="mi">9</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">5</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- uid:2 用户关注公众号 id 为 7、8、9、10、11</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">sadd</span> <span class="n">uid</span><span class="p">:</span><span class="mi">2</span> <span class="mi">7</span> <span class="mi">8</span> <span class="mi">9</span> <span class="mi">10</span> <span class="mi">11</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">5</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 获取 uid:1 和 uid:2 共同关注的公众号</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">sinter</span> <span class="n">uid</span><span class="p">:</span><span class="mi">1</span> <span class="n">uid</span><span class="p">:</span><span class="mi">2</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;7&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">2</span><span class="p">)</span> <span class="s2">&#34;8&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">3</span><span class="p">)</span> <span class="s2">&#34;9&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 给 uid:2 推荐 uid:1 关注的公众号</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">sdiff</span> <span class="n">uid</span><span class="p">:</span><span class="mi">1</span> <span class="n">uid</span><span class="p">:</span><span class="mi">2</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;5&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">2</span><span class="p">)</span> <span class="s2">&#34;6&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 验证某个公众号是否同时被 uid:1 或 uid:2 关注</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">sismember</span> <span class="n">uid</span><span class="p">:</span><span class="mi">1</span> <span class="mi">5</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 返回1，说明关注了</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">sismember</span> <span class="n">uid</span><span class="p">:</span><span class="mi">2</span> <span class="mi">5</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 返回0，说明没关注 </span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>抽奖活动：存储某活动中中奖的用户名，Set 类型因为有去重功能，可以保证同一个用户不会中奖两次。<br>
+例如：key 是抽奖活动名，value 是员工名称<br></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span><span class="lnt">35
+</span><span class="lnt">36
+</span><span class="lnt">37
+</span><span class="lnt">38
+</span><span class="lnt">39
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="c1">-- 把所有员工名称放入抽奖箱</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span><span class="n">sadd</span> <span class="n">lucky</span> <span class="n">Tom</span> <span class="n">Jerry</span> <span class="n">John</span> <span class="n">Sean</span> <span class="n">Marry</span> <span class="n">Lindy</span> <span class="n">Sary</span> <span class="n">Mark</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">5</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 如果允许重复中奖，可以使用 srandmember 命令 srandmember key [count]</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 从集合 key 中随机选出 count 个元素，元素不从 key 中删除</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 抽取 1 个一等奖</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">srandmember</span> <span class="n">lucky</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;Tom&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 抽取 2 个二等奖</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">srandmember</span> <span class="n">lucky</span> <span class="mi">2</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;Mark&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">2</span><span class="p">)</span> <span class="s2">&#34;Jerry&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 抽取 3 个三等奖</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">srandmember</span> <span class="n">lucky</span> <span class="mi">3</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;Sary&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">2</span><span class="p">)</span> <span class="s2">&#34;Tom&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">3</span><span class="p">)</span> <span class="s2">&#34;Jerry&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 如果不允许重复中奖，可以使用 spop 命令 spop key [count]</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 从集合 key 中随机选出 count 个元素，元素从 key 中删除</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 抽取一等奖1个</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">spop</span> <span class="n">lucky</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;Sary&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 抽取二等奖2个</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">spop</span> <span class="n">lucky</span> <span class="mi">2</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;Jerry&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">2</span><span class="p">)</span> <span class="s2">&#34;Mark&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 抽取三等奖3个</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">spop</span> <span class="n">lucky</span> <span class="mi">3</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;John&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">2</span><span class="p">)</span> <span class="s2">&#34;Sean&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">3</span><span class="p">)</span> <span class="s2">&#34;Lindy&#34;</span> 
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="zset">Zset
+</h3><p>Zset 类型（有序集合类型）相比于 Set 类型多了一个排序属性 score（分值），对于有序集合 ZSet 来说，每个存储元素相当于有两个值组成的，一个是有序集合的元素值，一个是排序值。有序集合保留了集合不能有重复成员的特性（分值可以重复），但不同的是，有序集合中的元素可以排序。<br></p>
+<p><img src="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205004.png"
+	width="972"
+	height="426"
+	srcset="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205004_hu7647042035107785658.png 480w, /p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205004_hu15545846423913162.png 1024w"
+	loading="lazy"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="228"
+		data-flex-basis="547px"
+	
+></p>
+<p>排行榜：有序集合比较典型的使用场景就是排行榜。<br>
+以文章点赞排名为例，小林发表了五篇文章，分别获得赞为 200、40、100、50、150<br></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span><span class="lnt">35
+</span><span class="lnt">36
+</span><span class="lnt">37
+</span><span class="lnt">38
+</span><span class="lnt">39
+</span><span class="lnt">40
+</span><span class="lnt">41
+</span><span class="lnt">42
+</span><span class="lnt">43
+</span><span class="lnt">44
+</span><span class="lnt">45
+</span><span class="lnt">46
+</span><span class="lnt">47
+</span><span class="lnt">48
+</span><span class="lnt">49
+</span><span class="lnt">50
+</span><span class="lnt">51
+</span><span class="lnt">52
+</span><span class="lnt">53
+</span><span class="lnt">54
+</span><span class="lnt">55
+</span><span class="lnt">56
+</span><span class="lnt">57
+</span><span class="lnt">58
+</span><span class="lnt">59
+</span><span class="lnt">60
+</span><span class="lnt">61
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="c1">-- 往有序集合key中加入带分值元素</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zadd</span> <span class="n">key</span> <span class="n">score</span> <span class="n">member</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- arcticle:1 文章获得了200个赞</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zadd</span> <span class="n">user</span><span class="p">:</span><span class="n">xiaolin</span><span class="p">:</span><span class="n">ranking</span> <span class="mi">200</span> <span class="n">arcticle</span><span class="p">:</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- arcticle:2 文章获得了40个赞</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zadd</span> <span class="n">user</span><span class="p">:</span><span class="n">xiaolin</span><span class="p">:</span><span class="n">ranking</span> <span class="mi">40</span> <span class="n">arcticle</span><span class="p">:</span><span class="mi">2</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- arcticle:3 文章获得了100个赞</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zadd</span> <span class="n">user</span><span class="p">:</span><span class="n">xiaolin</span><span class="p">:</span><span class="n">ranking</span> <span class="mi">100</span> <span class="n">arcticle</span><span class="p">:</span><span class="mi">3</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- arcticle:4 文章获得了50个赞</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zadd</span> <span class="n">user</span><span class="p">:</span><span class="n">xiaolin</span><span class="p">:</span><span class="n">ranking</span> <span class="mi">50</span> <span class="n">arcticle</span><span class="p">:</span><span class="mi">4</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- arcticle:5 文章获得了150个赞</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zadd</span> <span class="n">user</span><span class="p">:</span><span class="n">xiaolin</span><span class="p">:</span><span class="n">ranking</span> <span class="mi">150</span> <span class="n">arcticle</span><span class="p">:</span><span class="mi">5</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">1</span> 
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 为有序集合 key 中元素 member 的分值加上 increment</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zincrby</span> <span class="n">key</span> <span class="n">increment</span> <span class="n">member</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 文章 arcticle:4 新增一个赞</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zincrby</span> <span class="n">user</span><span class="p">:</span><span class="n">xiaolin</span><span class="p">:</span><span class="n">ranking</span> <span class="mi">1</span> <span class="n">arcticle</span><span class="p">:</span><span class="mi">4</span>
+</span></span><span class="line"><span class="cl"><span class="s2">&#34;51&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 返回有序集合 key 中元素 member 的分值</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zscore</span> <span class="n">key</span> <span class="n">member</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 查看某篇文章的赞数</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zscore</span> <span class="n">user</span><span class="p">:</span><span class="n">xiaolin</span><span class="p">:</span><span class="n">ranking</span> <span class="n">arcticle</span><span class="p">:</span><span class="mi">4</span>
+</span></span><span class="line"><span class="cl"><span class="s2">&#34;50&#34;</span> 
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 倒序获取有序集合 key 从 start 下标到 stop 下标的元素</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- withscores 表示把 score 也显示出来</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zrevrange</span> <span class="n">key</span> <span class="n">start</span> <span class="n">stop</span> <span class="p">[</span><span class="n">withscores</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 获取小林文章赞数最多的 3 篇文章</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zrevrange</span> <span class="n">user</span><span class="p">:</span><span class="n">xiaolin</span><span class="p">:</span><span class="n">ranking</span> <span class="mi">0</span> <span class="mi">2</span> <span class="n">withscores</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;arcticle:1&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">2</span><span class="p">)</span> <span class="s2">&#34;200&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">3</span><span class="p">)</span> <span class="s2">&#34;arcticle:5&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">4</span><span class="p">)</span> <span class="s2">&#34;150&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">5</span><span class="p">)</span> <span class="s2">&#34;arcticle:3&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">6</span><span class="p">)</span> <span class="s2">&#34;100&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 返回有序集合中指定分数区间内的成员，分数由低到高排序</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zrangebyscore</span> <span class="n">key</span> <span class="n">min</span> <span class="n">max</span> <span class="p">[</span><span class="n">withscores</span><span class="p">]</span> <span class="p">[</span><span class="n">limit</span> <span class="n">offset</span> <span class="n">count</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 获取小林 100 赞到 200 赞的文章</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zrangebyscore</span> <span class="n">user</span><span class="p">:</span><span class="n">xiaolin</span><span class="p">:</span><span class="n">ranking</span> <span class="mi">100</span> <span class="mi">200</span> <span class="n">withscores</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;arcticle:3&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">2</span><span class="p">)</span> <span class="s2">&#34;100&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">3</span><span class="p">)</span> <span class="s2">&#34;arcticle:5&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">4</span><span class="p">)</span> <span class="s2">&#34;150&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">5</span><span class="p">)</span> <span class="s2">&#34;arcticle:1&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">6</span><span class="p">)</span> <span class="s2">&#34;200&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>电话排序：将电话号码存储到 ZSet 中，根据需要来获取号段<br></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span><span class="lnt">35
+</span><span class="lnt">36
+</span><span class="lnt">37
+</span><span class="lnt">38
+</span><span class="lnt">39
+</span><span class="lnt">40
+</span><span class="lnt">41
+</span><span class="lnt">42
+</span><span class="lnt">43
+</span><span class="lnt">44
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zadd</span> <span class="n">phone</span> <span class="mi">0</span> <span class="mi">13100111100</span> <span class="mi">0</span> <span class="mi">13110114300</span> <span class="mi">0</span> <span class="mi">13132110901</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">3</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zadd</span> <span class="n">phone</span> <span class="mi">0</span> <span class="mi">13200111100</span> <span class="mi">0</span> <span class="mi">13210414300</span> <span class="mi">0</span> <span class="mi">13252110901</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">3</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zadd</span> <span class="n">phone</span> <span class="mi">0</span> <span class="mi">13300111100</span> <span class="mi">0</span> <span class="mi">13310414300</span> <span class="mi">0</span> <span class="mi">13352110901</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">3</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 返回指定成员区间内的成员，按字典正序排列, 分数必须相同</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zrangebylex</span> <span class="n">key</span> <span class="n">min</span> <span class="n">max</span> <span class="p">[</span><span class="n">LIMIT</span> <span class="n">offset</span> <span class="n">count</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 获取所有号码</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- - 字典序最小值（表示字符串的最开头，相当于无限小）</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- + 字典序最大值（表示字符串的最末尾，相当于无限大）</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zrangebylex</span> <span class="n">phone</span> <span class="o">-</span> <span class="o">+</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;13100111100&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">2</span><span class="p">)</span> <span class="s2">&#34;13110114300&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">3</span><span class="p">)</span> <span class="s2">&#34;13132110901&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">4</span><span class="p">)</span> <span class="s2">&#34;13200111100&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">5</span><span class="p">)</span> <span class="s2">&#34;13210414300&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">6</span><span class="p">)</span> <span class="s2">&#34;13252110901&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">7</span><span class="p">)</span> <span class="s2">&#34;13300111100&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">8</span><span class="p">)</span> <span class="s2">&#34;13310414300&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">9</span><span class="p">)</span> <span class="s2">&#34;13352110901&#34;</span> 
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 获取 132 号段的号码</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- [ ：包含 该边界</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- ( ：不包含 该边界</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zrangebylex</span> <span class="n">phone</span> <span class="p">[</span><span class="mi">132</span> <span class="p">(</span><span class="mi">133</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;13200111100&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">2</span><span class="p">)</span> <span class="s2">&#34;13210414300&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">3</span><span class="p">)</span> <span class="s2">&#34;13252110901&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 获取 132、133 号段的号码</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- [132 字典序 &gt;= 132，包含 132 开头</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- (134 字典序 &lt; 134，不包含 134 开头</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zrangebylex</span> <span class="n">phone</span> <span class="p">[</span><span class="mi">132</span> <span class="p">(</span><span class="mi">134</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;13200111100&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">2</span><span class="p">)</span> <span class="s2">&#34;13210414300&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">3</span><span class="p">)</span> <span class="s2">&#34;13252110901&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">4</span><span class="p">)</span> <span class="s2">&#34;13300111100&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">5</span><span class="p">)</span> <span class="s2">&#34;13310414300&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">6</span><span class="p">)</span> <span class="s2">&#34;13352110901&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>姓名排序</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zadd</span> <span class="n">names</span> <span class="mi">0</span> <span class="n">Toumas</span> <span class="mi">0</span> <span class="n">Jake</span> <span class="mi">0</span> <span class="n">Bluetuo</span> <span class="mi">0</span> <span class="n">Gaodeng</span> <span class="mi">0</span> <span class="n">Aimini</span> <span class="mi">0</span> <span class="n">Aidehua</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="mi">6</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 获取所有人的名字</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zrangebylex</span> <span class="n">names</span> <span class="o">-</span> <span class="o">+</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;Aidehua&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">2</span><span class="p">)</span> <span class="s2">&#34;Aimini&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">3</span><span class="p">)</span> <span class="s2">&#34;Bluetuo&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">4</span><span class="p">)</span> <span class="s2">&#34;Gaodeng&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">5</span><span class="p">)</span> <span class="s2">&#34;Jake&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">6</span><span class="p">)</span> <span class="s2">&#34;Toumas&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 获取名字中大写字母 A 开头的所有人</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zrangebylex</span> <span class="n">names</span> <span class="p">[</span><span class="n">A</span> <span class="p">(</span><span class="n">B</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;Aidehua&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">2</span><span class="p">)</span> <span class="s2">&#34;Aimini&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 获取名字中大写字母 C 到 Z 的所有人</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;</span> <span class="n">zrangebylex</span> <span class="n">names</span> <span class="p">[</span><span class="n">C</span> <span class="p">[</span><span class="n">Z</span>
+</span></span><span class="line"><span class="cl"><span class="mi">1</span><span class="p">)</span> <span class="s2">&#34;Gaodeng&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">2</span><span class="p">)</span> <span class="s2">&#34;Jake&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="mi">3</span><span class="p">)</span> <span class="s2">&#34;Toumas&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="bitmap">BitMap
+</h3><p>　　BitMap（位图），是一串连续的二进制数组（0 和 1），可以通过偏移量（offset）定位元素。BitMap 通过最小的单位 bit 来进行 0|1 的设置，表示某个元素的值或者状态，时间复杂度为 O(1)。由于 bit 是计算机中最小的单位，使用它进行储存将非常节省空间，特别适合一些数据量大且使用二值统计的场景。<br>
+　　BitMap 类型非常适合二值状态统计的场景，这里的二值状态就是指集合元素的取值就只有 0 和 1 两种，在记录海量数据时，BitMap 能够有效地节省内存空间。<br></p>
+<p><img src="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205005.png"
+	width="1210"
+	height="112"
+	srcset="/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205005_hu14845626170122628073.png 480w, /p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205005_hu15776508855770610962.png 1024w"
+	loading="lazy"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="1080"
+		data-flex-basis="2592px"
+	
+></p>
+<p>签到统计：在签到打卡的场景中，只用记录签到（1）或未签到（0），所以它就是非常典型的二值状态。<br>
+签到统计时，每个用户一天的签到用 1 个 bit 位就能表示，一个月（假设是 31 天）的签到情况用 31 个 bit 位就可以，而一年的签到也只需要用 365 个 bit 位，根本不用太复杂的集合类型。<br></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="c1">-- 设置值，其中 value 只能是 0 和 1</span>
+</span></span><span class="line"><span class="cl"><span class="n">setbit</span> <span class="n">key</span> <span class="n">offset</span> <span class="n">value</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 获取值</span>
+</span></span><span class="line"><span class="cl"><span class="n">getbit</span> <span class="n">key</span> <span class="n">offset</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 获取指定范围内值为 1 的个数</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- start 和 stop 以字节为单位</span>
+</span></span><span class="line"><span class="cl"><span class="n">bitcount</span> <span class="n">key</span> <span class="n">start</span> <span class="n">stop</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 偏移量 offset = 日期 - 1</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 6 月 1 号 → offset = 0</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 6 月 2 号 → offset = 1</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 6 月 3 号 → offset = 2</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 假设要统计 id=100 的用户在 2022 年 6 月份的签到情况</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 第一步，执行下面的命令，记录该用户 6 月 3 号已签到</span>
+</span></span><span class="line"><span class="cl"><span class="n">setbit</span> <span class="n">uid</span><span class="p">:</span><span class="n">sign</span><span class="p">:</span><span class="mi">100</span><span class="p">:</span><span class="mi">202206</span> <span class="mi">2</span> <span class="mi">1</span> 
+</span></span><span class="line"><span class="cl"><span class="c1">-- 第二步，检查该用户 6 月 3 日是否签到</span>
+</span></span><span class="line"><span class="cl"><span class="n">getbit</span> <span class="n">uid</span><span class="p">:</span><span class="n">sign</span><span class="p">:</span><span class="mi">100</span><span class="p">:</span><span class="mi">202206</span> <span class="mi">2</span> 
+</span></span><span class="line"><span class="cl"><span class="c1">-- 第三步，统计该用户在 6 月份的签到次数</span>
+</span></span><span class="line"><span class="cl"><span class="n">bitcount</span> <span class="n">uid</span><span class="p">:</span><span class="n">sign</span><span class="p">:</span><span class="mi">100</span><span class="p">:</span><span class="mi">202206</span> 
+</span></span><span class="line"><span class="cl"><span class="c1">-- 这样就知道该用户在 6 月份的签到情况了</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>如何统计这个月首次打卡时间？<br></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="c1">-- 返回指定 key 中第一次出现指定 value(0/1) 的位置</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 通过可选的 start 参数和 stop 参数指定要检测的范围</span>
+</span></span><span class="line"><span class="cl"><span class="n">bitpos</span> <span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="p">[</span><span class="n">start</span><span class="p">]</span> <span class="p">[</span><span class="n">stop</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 获取 id=100 在 2022 年 6 月份首次打卡日期</span>
+</span></span><span class="line"><span class="cl"><span class="n">bitpos</span> <span class="n">uid</span><span class="p">:</span><span class="n">sign</span><span class="p">:</span><span class="mi">100</span><span class="p">:</span><span class="mi">202206</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 注意：bitpos 返回的是 bit 的偏移量 offset，不是自然日期号，需要 +1 才是几号</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>　　判断用户登陆态：bitmap 提供了 getbit、setbit 操作，通过一个偏移值 offset 对 bit 数组的 offset 位置的 bit 位进行读写操作，需要注意的是 offset 从 0 开始。<br>
+　　只需要一个 key = login_status 表示存储用户登陆状态集合数据，将用户 id 作为 offset，在线就设置为 1，下线设置 0。通过 getbit 判断对应的用户是否在线。5000 万用户只需要 6 mb 的空间。<br></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="c1">-- 判断 id=10086 的用户的登陆情况</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 第一步，执行以下指令，表示用户已登录</span>
+</span></span><span class="line"><span class="cl"><span class="n">setbit</span> <span class="n">login_status</span> <span class="mi">10086</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 第二步，检查该用户是否登陆，返回值 1 表示已登录</span>
+</span></span><span class="line"><span class="cl"><span class="n">getbit</span> <span class="n">login_status</span> <span class="mi">10086</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 第三步，登出，将 offset 对应的 value 设置成 0</span>
+</span></span><span class="line"><span class="cl"><span class="n">setbit</span> <span class="n">login_status</span> <span class="mi">10086</span> <span class="mi">0</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>如何统计这连续 7 天连续打卡用户总数？<br>
+　　把每天的日期作为 BitMap 的 key，userId 作为 offset，若是打卡则将 offset 位置的 bit 设置成 1。key 对应的集合的每个 bit 位的数据则是一个用户在该日期的打卡记录。<br>
+　　一共有 7 个这样的 BitMap，如果能对这 7 个 BitMap 的对应的 bit 位做「与」运算。同样的 UserID offset 都是一样的，当一个 userID 在 7 个 BitMap 对应对应的 offset 位置的 bit = 1 就说明该用户 7 天连续打卡。<br>
+　　结果保存到一个新 BitMap 中，再通过 bitcount 统计 bit = 1 的个数便得到了连续打卡 7 天的用户总数了。<br></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="c1">-- 对一个或者多个 key 的 BitMap 进行位元操作</span>
+</span></span><span class="line"><span class="cl"><span class="n">bitop</span> <span class="p">[</span><span class="n">operations</span><span class="p">]</span> <span class="p">[</span><span class="n">result</span><span class="p">]</span> <span class="n">key1</span> <span class="p">[</span><span class="n">key2</span> <span class="p">...]</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- operation 可以是 与运算and、或运算OR、异或NOT、取反XOR</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- result 计算的结果，会存储在该key中</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- key1 key2 ... 参与运算的key，可以有多个，空格分割，not运算只能一个key</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 当 bitop 处理不同长度的字符串时，较短的那个字符串所缺少的部分会被看作 0。</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 返回值是保存到 destkey 的字符串的长度（以字节为单位），和输入 key 中最长的字符串长度相等。</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 当 bitop 处理不同长度的字符串时，较短的那个字符串所缺少的部分会被看作 0。</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 空的 key 也被看作是包含 0 的字符串序列。</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 假设统计 3 天连续打卡的用户数，</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 则是将三个 bitmap 进行 与运算and 操作，</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 并将结果保存到 destmap 中，接着对 destmap 执行 bitcount 统计。</span>
+</span></span><span class="line"><span class="cl"><span class="n">bitop</span> <span class="ow">and</span> <span class="n">destmap</span> <span class="n">bitmap</span><span class="p">:</span><span class="mi">01</span> <span class="n">bitmap</span><span class="p">:</span><span class="mi">02</span> <span class="n">bitmap</span><span class="p">:</span><span class="mi">03</span>
+</span></span><span class="line"><span class="cl"><span class="n">bitcount</span> <span class="n">destmap</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 即使一天产生一个亿的数据，BitMap 占用的内存也不大，大约占 12 MB 的内存（10^8/8/1024/1024），</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 7 天的 BitMap 的内存开销约为 84 MB。</span>
+</span></span><span class="line"><span class="cl"><span class="c1">-- 最好给 BitMap 设置过期时间，让 Redis 删除过期的打卡数据，节省内存。</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="hyperloglog">HyperLogLog
 </h3><h3 id="geo">GEO
 </h3><h3 id="stream">Stream
 </h3><hr>
