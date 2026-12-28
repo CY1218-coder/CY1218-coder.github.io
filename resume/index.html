@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://CY1218-coder.github.io/resume/'>
 
-<link rel="stylesheet" href="/scss/style.min.b18cf996463e6349d44e84952da097774f0a1115b3a25d6066b943695ec2c704.css"><meta property='og:title' content="简历">
+<link rel="stylesheet" href="/scss/style.min.8f2279a476e43af745c7576857636da7b064f9fefc63c1ee790db6bcfaf35bf7.css"><meta property='og:title' content="简历">
 <meta property='og:description' content="查看我的简历">
 <meta property='og:url' content='https://CY1218-coder.github.io/resume/'>
 <meta property='og:site_name' content='CY1218-coder'>
@@ -298,6 +298,56 @@
      
     
         
+    <script
+    src="https://giscus.app/client.js"
+    data-repo="CY1218-coder/hugo-main"
+    data-repo-id="R_kgDOVtOxDg"
+    data-category="Announcements"
+    data-category-id="DIC_kwDOVtOxDs4DOkNQ"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="dark_dimmed"
+    data-lang="zh-CN"
+    crossorigin="anonymous"
+    async
+></script>
+<script>
+    function setGiscusTheme(theme) {
+        let giscus = document.querySelector("iframe.giscus-frame");
+        if (giscus) {
+            giscus.contentWindow.postMessage(
+                {
+                    giscus: {
+                        setConfig: {
+                            theme: theme,
+                        },
+                    },
+                },
+                "https://giscus.app"
+            );
+        }
+    }
+
+    (function () {
+        addEventListener("message", (e) => {
+            if (event.origin !== "https://giscus.app") return;
+            handler();
+        });
+        window.addEventListener("onColorSchemeChange", handler);
+
+        function handler() {
+            if (document.documentElement.dataset.scheme === "light") {
+                setGiscusTheme('dark_dimmed');
+            } else {
+                setGiscusTheme('dark_dimmed');
+            }
+        }
+    })();
+</script>
+
     
 
     <footer class="site-footer">

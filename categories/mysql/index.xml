@@ -8,11 +8,11 @@
         <language>zh-cn</language>
         <copyright>CY1218-coder</copyright>
         <lastBuildDate>Thu, 01 Oct 2026 21:32:35 +0800</lastBuildDate><atom:link href="https://CY1218-coder.github.io/categories/mysql/index.xml" rel="self" type="application/rss+xml" /><item>
-        <title>MySQL核心知识</title>
-        <link>https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/</link>
+        <title>MySQL 核心知识</title>
+        <link>https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/</link>
         <pubDate>Thu, 01 Oct 2026 21:32:35 +0800</pubDate>
         
-        <guid>https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/</guid>
+        <guid>https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/</guid>
         <description>&lt;hr&gt;
 &lt;h2 id=&#34;基础篇&#34;&gt;基础篇
 &lt;/h2&gt;&lt;h3 id=&#34;增删改查的语法&#34;&gt;增删改查的语法
@@ -106,10 +106,10 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;　　&lt;/span&gt;&lt;span class=&#34;err&#34;&gt;分页参数&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129002.png&#34;
+&lt;/div&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129002.png&#34;
 	width=&#34;1376&#34;
 	height=&#34;415&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129002_hu8733323749804839749.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129002_hu17842203930791704417.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129002_hu8733323749804839749.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129002_hu17842203930791704417.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -126,10 +126,10 @@
 　　预处理阶段：检查表或字段是否存在；将 select * 中的 * 符号扩展为表上的所有列；&lt;br&gt;
 　　优化阶段：基于查询成本的考虑， 选择查询成本最小的执行计划；&lt;br&gt;
 　　执行阶段：根据执行计划执行 SQL 查询语句，从存储引擎读取记录，返回给客户端。
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114001.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114001.png&#34;
 	width=&#34;2028&#34;
 	height=&#34;1164&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114001_hu1784083012333640493.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114001_hu7482345856115681778.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114001_hu1784083012333640493.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114001_hu7482345856115681778.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -146,10 +146,10 @@ t_xxx.frm：用来保存表结构&lt;br&gt;
 t_xxx.ibd：用来保存表数据&lt;br&gt;
 &lt;br&gt;
 表空间由段（segment）、区（extent）、页（page）、行（row）组成，InnoDB存储引擎的逻辑存储结构大致如下图：&lt;br&gt;
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114002.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114002.png&#34;
 	width=&#34;1114&#34;
 	height=&#34;1052&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114002_hu9083793342517665335.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114002_hu5397180926648906320.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114002_hu9083793342517665335.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114002_hu5397180926648906320.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 		alt=&#34;InnoDB存储引擎的逻辑存储结构&#34;
@@ -164,10 +164,10 @@ t_xxx.ibd：用来保存表数据&lt;br&gt;
 行格式（row_format），就是一条记录的存储结构。&lt;br&gt;
 InnoDB 提供了 4 种行格式，分别是　Redundant　Compact　Dynamic　Compressed　行格式。&lt;br&gt;
 接下来先重点介绍 Compact 行格式：
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114003.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114003.png&#34;
 	width=&#34;2388&#34;
 	height=&#34;286&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114003_hu5013787333318115038.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114003_hu5705461827584521811.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114003_hu5013787333318115038.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114003_hu5705461827584521811.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 		alt=&#34;InnoDB存储引擎的逻辑存储结构&#34;
@@ -224,10 +224,10 @@ InnoDB 提供了 4 种行格式，分别是　Redundant　Compact　Dynamic　Co
 　　如果一个数据页存不了一条记录，InnoDB 存储引擎会自动将溢出的数据存放到「溢出页」中。&lt;br&gt;
 　　在一般情况下，InnoDB 的数据都是存放在「数据页」中。但是当发生行溢出时，溢出的数据会存放到「溢出页」中。&lt;br&gt;
 　　当发生行溢出时，在记录的真实数据处只会保存该列的一部分数据，而把剩余的数据放在「溢出页」中，然后真实数据处用 20 字节存储指向溢出页的地址，从而可以找到剩余数据所在的页。大致如下图所示。
-　　&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115001.png&#34;
+　　&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115001.png&#34;
 	width=&#34;1016&#34;
 	height=&#34;336&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115001_hu5787002720839823103.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115001_hu4676878817637581711.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115001_hu5787002720839823103.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115001_hu4676878817637581711.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -244,10 +244,10 @@ InnoDB 提供了 4 种行格式，分别是　Redundant　Compact　Dynamic　Co
 　　存储引擎是如何存储数据、如何为存储的数据建立索引和如何更新、查询数据等技术的实现方法。&lt;br&gt;
 　　MySQL存储引擎有 MyISAM、InnoDB、Memory，其中 InnoDB 是在MySQL5.5之后成为默认存储引擎。&lt;br&gt;
 　　下图是 MySQL 的结构图，索引和数据就是位于存储引擎中：&lt;br&gt;
-　　　　&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115002.png&#34;
+　　　　&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115002.png&#34;
 	width=&#34;448&#34;
 	height=&#34;476&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115002_hu8859934550751649802.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115002_hu2072215742835062824.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115002_hu8859934550751649802.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115002_hu2072215742835062824.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -257,10 +257,10 @@ InnoDB 提供了 4 种行格式，分别是　Redundant　Compact　Dynamic　Co
 	
 &gt;&lt;/p&gt;
 &lt;h3 id=&#34;索引的作用&#34;&gt;索引的作用
-&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115003.png&#34;
+&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115003.png&#34;
 	width=&#34;1846&#34;
 	height=&#34;238&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115003_hu18242269229931401504.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115003_hu9430353459181652789.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115003_hu18242269229931401504.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115003_hu9430353459181652789.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -270,10 +270,10 @@ InnoDB 提供了 4 种行格式，分别是　Redundant　Compact　Dynamic　Co
 	
 &gt;&lt;/p&gt;
 &lt;h3 id=&#34;索引的类型&#34;&gt;索引的类型
-&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115004.png&#34;
+&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115004.png&#34;
 	width=&#34;624&#34;
 	height=&#34;528&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115004_hu15173686597823716232.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115004_hu8002781579875122825.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115004_hu15173686597823716232.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115004_hu8002781579875122825.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -291,10 +291,10 @@ InnoDB 提供了 4 种行格式，分别是　Redundant　Compact　Dynamic　Co
 其它索引都属于二级索引。创建的聚簇索引和二级索引默认使用的是 B+Tree 索引。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;模拟 B+Tree 索引在存储数据中的具体实现。&lt;br&gt;
 　　聚簇索引　二级索引
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115005.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115005.png&#34;
 	width=&#34;2026&#34;
 	height=&#34;967&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115005_hu10609524405539797025.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115005_hu16820810810421390261.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115005_hu10609524405539797025.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115005_hu16820810810421390261.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -304,10 +304,10 @@ InnoDB 提供了 4 种行格式，分别是　Redundant　Compact　Dynamic　Co
 	
 &gt;&lt;br&gt;
 　　回表查询
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115006.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115006.png&#34;
 	width=&#34;1986&#34;
 	height=&#34;1042&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115006_hu2568536054368569030.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115006_hu17056584149899808536.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115006_hu2568536054368569030.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115006_hu17056584149899808536.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -317,10 +317,10 @@ InnoDB 提供了 4 种行格式，分别是　Redundant　Compact　Dynamic　Co
 	
 &gt;&lt;br&gt;
 　　覆盖索引
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115007.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115007.png&#34;
 	width=&#34;1922&#34;
 	height=&#34;992&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115007_hu14288720969646214876.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115007_hu15694156365996314208.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115007_hu14288720969646214876.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115007_hu15694156365996314208.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -456,10 +456,10 @@ InnoDB 提供了 4 种行格式，分别是　Redundant　Compact　Dynamic　Co
 &lt;li&gt;单列索引：一个索引只包含单个列，比如主键索引。&lt;br&gt;&lt;/li&gt;
 &lt;li&gt;联合索引：一个索引包含了多个列。&lt;br&gt;
 在业务场景中，如果存在多个查询条件，考虑针对于查询字段建立索引时，建议建立联合索引，而非单列索引。&lt;br&gt;
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261116001.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261116001.png&#34;
 	width=&#34;1980&#34;
 	height=&#34;841&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261116001_hu18404560681746301906.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261116001_hu5535518641985107898.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261116001_hu18404560681746301906.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261116001_hu5535518641985107898.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -576,10 +576,10 @@ a&amp;gt;1 的查询，并不是按 a =2 、a =3这样去扫描索引的，而�
 　　因为对于联合索引，是先按照 name 字段的值排序，然后在 name 字段的值相同的情况下，再按照 age 字段的值进行排序。&lt;br&gt;
 　　于是，在确定需要扫描的二级索引的范围时，当二级索引记录的 name 字段值为 &amp;lsquo;j&amp;rsquo; 时，可以通过 age = 22 条件减少需要扫描的二级索引记录范围。（age 字段可以利用联合索引进行索引查询）。&lt;br&gt;
 　　也就是说，从符合 name = &amp;lsquo;j&amp;rsquo; and age = 22 条件的第一条记录时开始扫描，而不需要从第一个 name 为 j 的记录开始扫描。&lt;br&gt;
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261122001.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261122001.png&#34;
 	width=&#34;1418&#34;
 	height=&#34;522&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261122001_hu12794757873603739079.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261122001_hu5469484811522071215.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261122001_hu12794757873603739079.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261122001_hu5469484811522071215.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -596,10 +596,10 @@ a&amp;gt;1 的查询，并不是按 a =2 、a =3这样去扫描索引的，而�
 &lt;h4 id=&#34;b树和b树对比&#34;&gt;B+树和B树对比
 &lt;/h4&gt;&lt;p&gt;B+Tree 只在叶子节点存储数据，而 B 树的非叶子节点也要存储数据，所以 B+Tree 的单个节点的数据量更小，在相同的磁盘 I/O 次数下，就能查询更多的节点。&lt;br&gt;
 另外，B+Tree 叶子节点采用的是双链表连接，适合 MySQL 中常见的基于范围的顺序查找，而 B 树无法做到这一点。&lt;br&gt;
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115008.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115008.png&#34;
 	width=&#34;2094&#34;
 	height=&#34;1174&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115008_hu269604067221198333.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115008_hu4756173979210193331.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115008_hu269604067221198333.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261115008_hu4756173979210193331.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -971,10 +971,10 @@ B+ 树叶子节点之间用链表连接了起来，有利于范围查询，而 B
 　　如果使用自增主键，那么每次插入的新数据就会按顺序添加到当前索引节点的位置，不需要移动已有的数据，当页面写满，就会自动开辟一个新页面。因为每次插入一条新记录，都是追加操作，不需要重新移动数据，因此这种插入数据的方法效率非常高。&lt;br&gt;
 　　如果使用非自增主键，由于每次插入主键的索引值都是随机的，因此每次插入新的数据时，就可能会插入到现有数据页中间的某个位置，这将不得不移动其它数据来满足新数据的插入，甚至需要从一个页面复制数据到另外一个页面，通常将这种情况称为页分裂。页分裂还有可能会造成大量的内存碎片，导致索引结构不紧凑，从而影响查询效率。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;　　举个例子，假设某个数据页中的数据是1、3、5、9，且数据页满了，现在准备插入一个数据7，则需要把数据页分割为两个数据页：&lt;br&gt;
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123001.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123001.png&#34;
 	width=&#34;1330&#34;
 	height=&#34;584&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123001_hu966484127660280175.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123001_hu16962063421746371599.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123001_hu966484127660280175.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123001_hu16962063421746371599.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -985,10 +985,10 @@ B+ 树叶子节点之间用链表连接了起来，有利于范围查询，而 B
 &gt;&lt;br&gt;
 　　出现页分裂时，需要将一个页的记录移动到另外一个页，性能会受到影响，同时页空间的利用率下降，造成存储空间的浪费。&lt;br&gt;
 　　而如果记录是顺序插入的，例如插入数据11，则只需开辟新的数据页，也就不会发生页分裂：&lt;br&gt;
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123002.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123002.png&#34;
 	width=&#34;1254&#34;
 	height=&#34;562&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123002_hu10953175416872068906.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123002_hu710751670608262781.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123002_hu10953175416872068906.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123002_hu710751670608262781.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1003,10 +1003,10 @@ B+ 树叶子节点之间用链表连接了起来，有利于范围查询，而 B
 &lt;/h4&gt;&lt;p&gt;为了更好的利用索引，索引列要设置为 NOT NULL 约束：&lt;br&gt;
 　　1、索引列存在 NULL 就会导致优化器在做索引选择的时候更加复杂，更加难以优化，因为可为 NULL 的列会使索引、索引统计和值比较都更复杂，比如进行索引统计时，count 会省略值为NULL 的行。&lt;br&gt;
 　　2、NULL 值是一个没意义的值，但是它会占用物理空间，所以会带来的存储空间的问题，因为 InnoDB 存储记录的时候，如果表中存在允许为 NULL 的字段，那么行格式中至少会用 1 字节空间存储 NULL 值列表，如下图的紫色部分：&lt;br&gt;
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114003.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114003.png&#34;
 	width=&#34;2388&#34;
 	height=&#34;286&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114003_hu5013787333318115038.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114003_hu5705461827584521811.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114003_hu5013787333318115038.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261114003_hu5705461827584521811.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1017,10 +1017,10 @@ B+ 树叶子节点之间用链表连接了起来，有利于范围查询，而 B
 &gt;&lt;br&gt;&lt;/p&gt;
 &lt;h4 id=&#34;防止索引失效&#34;&gt;防止索引失效
 &lt;/h4&gt;&lt;p&gt;除了常见的索引失效场景，实际过程中，可能会出现其他的索引失效场景，这时我们就需要查看执行计划，通过执行计划显示的数据判断查询语句是否使用了索引。&lt;br&gt;
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123003.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123003.png&#34;
 	width=&#34;1490&#34;
 	height=&#34;208&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123003_hu4562687629301312213.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123003_hu17984341986673282345.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123003_hu4562687629301312213.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123003_hu17984341986673282345.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1165,10 +1165,10 @@ explain 执行计划各字段含义：&lt;br&gt;&lt;/p&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;-- user_name 非主键索引
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123004.png&#34;
+&lt;/div&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123004.png&#34;
 	width=&#34;1230&#34;
 	height=&#34;768&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123004_hu2191726963331646137.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123004_hu194120479744403510.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123004_hu2191726963331646137.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123004_hu194120479744403510.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1212,10 +1212,10 @@ explain 执行计划各字段含义：&lt;br&gt;&lt;/p&gt;
 而其实 limit size，相当于 limit 0, size。也就是从 0 开始取 size 条数据。&lt;br&gt;
 也就是说，两种方式的区别在于 offset 是否为 0。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;limit sql的内部执行逻辑：&lt;br&gt;
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123005.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123005.png&#34;
 	width=&#34;1070&#34;
 	height=&#34;1128&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123005_hu5212190874893999986.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123005_hu4973521987744905165.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123005_hu5212190874893999986.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261123005_hu4973521987744905165.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1335,10 +1335,10 @@ server层有很多模块，其中需要关注的是执行器是用于跟存储�
 &lt;hr&gt;
 &lt;h2 id=&#34;事务篇&#34;&gt;事务篇
 &lt;/h2&gt;&lt;h3 id=&#34;事务的简介&#34;&gt;事务的简介
-&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124001.png&#34;
+&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124001.png&#34;
 	width=&#34;1842&#34;
 	height=&#34;822&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124001_hu7770668107411028477.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124001_hu17092598979697560837.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124001_hu7770668107411028477.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124001_hu17092598979697560837.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1374,10 +1374,10 @@ server层有很多模块，其中需要关注的是执行器是用于跟存储�
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h3 id=&#34;事务的四大特性&#34;&gt;事务的四大特性
-&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124002.png&#34;
+&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124002.png&#34;
 	width=&#34;1482&#34;
 	height=&#34;1200&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124002_hu1450580271228657037.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124002_hu6051289047145277341.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124002_hu1450580271228657037.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124002_hu6051289047145277341.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1392,10 +1392,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 　　3、隔离性是通过 MVCC（多版本并发控制）或锁机制来保证的&lt;br&gt;
 　　4、持久性是通过 redo log（重做日志）来保证的&lt;br&gt;&lt;/p&gt;
 &lt;h3 id=&#34;并发事务问题&#34;&gt;并发事务问题
-&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124003.png&#34;
+&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124003.png&#34;
 	width=&#34;1536&#34;
 	height=&#34;1090&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124003_hu17043388672838873957.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124003_hu1413779856521745627.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124003_hu17043388672838873957.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124003_hu1413779856521745627.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1404,10 +1404,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 		data-flex-basis=&#34;338px&#34;
 	
 &gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124004.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124004.png&#34;
 	width=&#34;1920&#34;
 	height=&#34;500&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124004_hu13851356666331216593.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124004_hu1025216836950764386.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124004_hu13851356666331216593.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124004_hu1025216836950764386.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1417,10 +1417,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 	
 &gt;&lt;/p&gt;
 &lt;h3 id=&#34;事务的四个隔离级别&#34;&gt;事务的四个隔离级别
-&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124005.png&#34;
+&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124005.png&#34;
 	width=&#34;2274&#34;
 	height=&#34;544&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124005_hu1647556704427259071.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124005_hu9266600780605287839.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124005_hu1647556704427259071.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124005_hu9266600780605287839.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1429,10 +1429,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 		data-flex-basis=&#34;1003px&#34;
 	
 &gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124006.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124006.png&#34;
 	width=&#34;2188&#34;
 	height=&#34;680&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124006_hu3347527113093461869.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124006_hu14466785269789460948.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124006_hu3347527113093461869.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124006_hu14466785269789460948.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1442,10 +1442,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 	
 &gt;&lt;/p&gt;
 &lt;h3 id=&#34;四种隔离级别的具体实现&#34;&gt;四种隔离级别的具体实现
-&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124007.png&#34;
+&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124007.png&#34;
 	width=&#34;1898&#34;
 	height=&#34;368&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124007_hu8964166404387467643.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124007_hu5365185157523076133.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124007_hu8964166404387467643.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124007_hu5365185157523076133.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1459,10 +1459,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 　　1、begin/start transaction 命令。执行这个命令后，并不代表事务启动了。只有在执行这个命令后，执行了第一条 select 语句，才是事务真正启动的时机；&lt;br&gt;
 　　2、start transaction with consistent snapshot 命令。执行这个命令后，就会马上启动事务。&lt;br&gt;&lt;/p&gt;
 &lt;h3 id=&#34;read-view-在-mvcc-里是如何工作的&#34;&gt;Read View 在 MVCC 里是如何工作的
-&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124008.png&#34;
+&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124008.png&#34;
 	width=&#34;2090&#34;
 	height=&#34;928&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124008_hu13725502383019347558.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124008_hu5450314122915676930.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124008_hu13725502383019347558.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124008_hu5450314122915676930.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1471,10 +1471,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 		data-flex-basis=&#34;540px&#34;
 	
 &gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124009.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124009.png&#34;
 	width=&#34;1644&#34;
 	height=&#34;578&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124009_hu14220130770810032196.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124009_hu16050616312562791359.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124009_hu14220130770810032196.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124009_hu16050616312562791359.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1485,10 +1485,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 &gt;&lt;/p&gt;
 &lt;h3 id=&#34;读提交-是如何工作的&#34;&gt;读提交 是如何工作的
 &lt;/h3&gt;&lt;p&gt;Read Committed：在事务中每一次执行快照读时生成 ReadView。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124010.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124010.png&#34;
 	width=&#34;2044&#34;
 	height=&#34;574&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124010_hu11239117273631099353.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124010_hu9802182562701191920.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124010_hu11239117273631099353.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124010_hu9802182562701191920.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 		alt=&#34;读提交&#34;
@@ -1500,10 +1500,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 	
 &gt;&lt;/p&gt;
 &lt;p&gt;两次快照读读取的是哪个版本?&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124011.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124011.png&#34;
 	width=&#34;2272&#34;
 	height=&#34;952&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124011_hu16823463477137662782.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124011_hu5445560398284656929.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124011_hu16823463477137662782.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124011_hu5445560398284656929.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 		alt=&#34;第一次快照读&#34;
@@ -1514,10 +1514,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 		data-flex-basis=&#34;572px&#34;
 	
 &gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124012.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124012.png&#34;
 	width=&#34;2274&#34;
 	height=&#34;948&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124012_hu14346948203209746577.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124012_hu7807984587135732415.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124012_hu14346948203209746577.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124012_hu7807984587135732415.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 		alt=&#34;第二次快照读&#34;
@@ -1536,10 +1536,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 　　因此，绝不可能读到未提交的数据，脏读被解决。&lt;br&gt;&lt;/p&gt;
 &lt;h3 id=&#34;可重复读-是如何工作的&#34;&gt;可重复读 是如何工作的
 &lt;/h3&gt;&lt;p&gt;Repeatable Read：仅在事务中第一次执行快照读时生成 ReadView，后续复用该 ReadView。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124013.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124013.png&#34;
 	width=&#34;2376&#34;
 	height=&#34;676&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124013_hu1791355786463300011.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124013_hu15942227246827253642.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124013_hu1791355786463300011.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261124013_hu15942227246827253642.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 		alt=&#34;可重复读&#34;
@@ -1566,10 +1566,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 &lt;p&gt;当前读 如何避免幻读？&lt;br&gt;
 　　MySQL 里除了普通查询是快照读，其他都是当前读，比如 update、insert、delete，这些语句执行前都会查询最新版本的数据，然后再做进一步的操作。这很好理解，假设要 update 一个记录，另一个事务已经 delete 这条记录并且提交事务了，这样不是会产生冲突吗，所以 update 时肯定要知道最新的数据。&lt;br&gt;
 　　另外，select &amp;hellip; for update 这种查询语句是当前读，每次执行的时候都是读取最新的数据。select &amp;hellip; for update 本质还是 select 查询，但它在查询的时候，给查到的行加上锁，属于当前读。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125001.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125001.png&#34;
 	width=&#34;1066&#34;
 	height=&#34;874&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125001_hu10395809003358621656.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125001_hu10724307100336472982.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125001_hu10395809003358621656.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125001_hu10724307100336472982.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1581,10 +1581,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 　　事务 A 执行了这条锁定读语句后，就在对表中的记录加上 id 范围为 (2, +∞] 的 next-key lock（next-key lock 是间隙锁+记录锁的组合）。然后，事务 B 在执行插入语句的时候，判断到插入的位置被事务 A 加了 next-key lock，于是事务 B 会生成一个插入意向锁，同时进入等待状态，直到事务 A 提交了事务。这就避免了由于事务 B 插入新记录而导致事务 A 发生幻读的现象。&lt;br&gt;&lt;/p&gt;
 &lt;h3 id=&#34;发生幻读的两种场景&#34;&gt;发生幻读的两种场景
 &lt;/h3&gt;&lt;p&gt;发生幻读的场景一：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125002.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125002.png&#34;
 	width=&#34;1460&#34;
 	height=&#34;732&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125002_hu4270058491193436825.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125002_hu7510990251305153288.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125002_hu4270058491193436825.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125002_hu7510990251305153288.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1597,10 +1597,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 　　事务 A 看不到 id = 5 这条记录，但是他去更新了这条记录，这场景确实很违和，然后再次查询 id = 5 的记录，事务 A 就能看到事务 B 插入的记录了，幻读就是发生在这种违和的场景。&lt;br&gt;
 　　因为这种特殊现象的存在，所以我们认为 MySQL Innodb 中的 MVCC 并不能完全避免幻读现象。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;发生幻读的场景二：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125003.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125003.png&#34;
 	width=&#34;1644&#34;
 	height=&#34;824&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125003_hu4058168490838320269.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125003_hu10154166328311732907.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125003_hu4058168490838320269.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125003_hu10154166328311732907.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1621,10 +1621,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 &lt;h3 id=&#34;全局锁&#34;&gt;全局锁
 &lt;/h3&gt;&lt;p&gt;　　全局锁就是对整个数据库实例加锁，加锁后整个实例就处于只读状态，后续的DML的写语句，DDL语句，已经更新操作的事务提交语句都将被阻塞。&lt;br&gt;
 　　其典型的使用场景是做全库的逻辑备份，对所有的表进行锁定，从而获取一致性视图，保证数据完整性。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125004.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125004.png&#34;
 	width=&#34;1702&#34;
 	height=&#34;655&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125004_hu10014937131066177701.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125004_hu15004193075165884713.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125004_hu10014937131066177701.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125004_hu15004193075165884713.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1650,10 +1650,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 &lt;h4 id=&#34;表锁&#34;&gt;表锁
 &lt;/h4&gt;&lt;p&gt;　　加锁：lock tables 表名&amp;hellip; read/write。&lt;br&gt;
 　　释放锁：unlock tables / 客户端断开连接。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125005.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125005.png&#34;
 	width=&#34;1924&#34;
 	height=&#34;868&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125005_hu11164258932886330724.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125005_hu8369618410739257905.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125005_hu11164258932886330724.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125005_hu8369618410739257905.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1698,10 +1698,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;　　意向共享锁和意向独占锁是表级锁，不会和行级的共享锁和独占锁发生冲突，而且意向锁之间也不会发生冲突，只会和共享表锁（lock tables &amp;hellip; read）和独占表锁（lock tables &amp;hellip; write）发生冲突。&lt;br&gt;
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125006.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125006.png&#34;
 	width=&#34;1108&#34;
 	height=&#34;210&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125006_hu17358290931706402575.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125006_hu563461717997382875.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125006_hu17358290931706402575.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125006_hu563461717997382875.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1716,10 +1716,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 　　AUTO‑INC 锁是特殊的表锁机制，锁不是在一个事务提交后才释放，而是在执行完插入语句后就会立即释放。在插入数据时，会加一个表级别的 AUTO‑INC 锁，然后为被 AUTO_INCREMENT 修饰的字段赋值递增的值，等插入语句执行完成后，才会把 AUTO‑INC 锁释放掉。那么，一个事务在持有 AUTO‑INC 锁的过程中，其他事务如果要向该表插入语句都会被阻塞，从而保证插入数据时，被 AUTO_INCREMENT 修饰的字段的值是连续递增的。&lt;br&gt;&lt;/p&gt;
 &lt;h3 id=&#34;行级锁&#34;&gt;行级锁
 &lt;/h3&gt;&lt;p&gt;　　行级锁，每次操作锁住对应的行数据。锁定粒度最小，发生锁冲突的概率最低，并发度最高。应用在InnoDB存储引擎中。InnoDB的数据是基于索引组织的，行锁是通过对索引上的索引项加锁来实现的，而不是对记录加的锁。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125007.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125007.png&#34;
 	width=&#34;1854&#34;
 	height=&#34;856&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125007_hu10863337073395576247.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125007_hu7748221195460558980.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125007_hu10863337073395576247.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125007_hu7748221195460558980.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1730,10 +1730,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 &gt;&lt;/p&gt;
 &lt;h4 id=&#34;记录锁&#34;&gt;记录锁
 &lt;/h4&gt;&lt;p&gt;　　记录锁（Record Lock），锁住的是一条记录。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125008.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125008.png&#34;
 	width=&#34;1600&#34;
 	height=&#34;958&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125008_hu831417012286156711.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125008_hu10781065575497989029.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125008_hu831417012286156711.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125008_hu10781065575497989029.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1745,10 +1745,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 &lt;h4 id=&#34;间隙锁&#34;&gt;间隙锁
 &lt;/h4&gt;&lt;p&gt;　　间隙锁（Gap Lock），目的是解决 RR 隔离级别下幻读的现象。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;　　假设，表中有一个范围 id 为（3，5）间隙锁，那么其他事务就无法插入 id = 4 这条记录了，这样就有效的防止幻读现象的发生。&lt;br&gt;
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125009.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125009.png&#34;
 	width=&#34;1032&#34;
 	height=&#34;456&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125009_hu6026948509647471459.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125009_hu629094977635160728.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125009_hu6026948509647471459.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125009_hu629094977635160728.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1760,10 +1760,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 &lt;h4 id=&#34;临键锁&#34;&gt;临键锁
 &lt;/h4&gt;&lt;p&gt;　　临键锁（Next‑Key Lock），锁定一个范围，并且锁定记录本身。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;　　假设，表中有一个范围 id 为（3，5] 的 next‑key lock，那么其他事务即不能插入 id = 4 记录，也不能修改 id = 5 这条记录。所以，next‑key lock 即能保护该记录，又能阻止其他事务将新记录插入到被保护记录前面的间隙中。
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125010.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125010.png&#34;
 	width=&#34;1300&#34;
 	height=&#34;524&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125010_hu1156704527733244181.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125010_hu2213517301807091929.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125010_hu1156704527733244181.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125010_hu2213517301807091929.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1778,10 +1778,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 &lt;h3 id=&#34;mysql-如何加锁&#34;&gt;MySQL 如何加锁?
 &lt;/h3&gt;&lt;h4 id=&#34;sql-语句如何加行级锁&#34;&gt;SQL 语句如何加行级锁?
 &lt;/h4&gt;&lt;p&gt;　　普通的 select 语句是不会对记录加锁的（除了串行化隔离级别），因为它属于快照读，是通过 MVCC（多版本并发控制）实现的。
-&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125011.png&#34;
+&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125011.png&#34;
 	width=&#34;1532&#34;
 	height=&#34;425&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125011_hu16574462825829122720.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125011_hu15677118132265558192.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125011_hu16574462825829122720.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261125011_hu15677118132265558192.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1798,10 +1798,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 &lt;/h4&gt;&lt;p&gt;1、当查询的记录是 存在 的，在索引树上定位到这一条记录后，该记录的索引中的临键锁会退化成 记录锁 。&lt;br&gt;
 2、当查询的记录是 不存在 的，在索引树找到第一条大于该查询记录的记录后，该记录的索引中的临键锁会退化成 间隙锁 。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;例子一（唯一索引等值查询的记录存在）：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126001.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126001.png&#34;
 	width=&#34;1240&#34;
 	height=&#34;752&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126001_hu711030606604221793.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126001_hu9345606326535244689.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126001_hu711030606604221793.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126001_hu9345606326535244689.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1813,10 +1813,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 &lt;p&gt;为什么唯一索引等值查询并且查询记录存在的场景下，该记录的索引中的临键锁会退化成记录锁？&lt;br&gt;
 　　原因就是在唯一索引等值查询并且查询记录存在的场景下，仅靠记录锁也能避免幻读的问题。幻读的定义就是，当一个事务前后两次查询的结果集，不相同时，就认为发生幻读。所以，要避免幻读就是避免结果集某一条记录被其他事务删除，或者有其他事务插入了一条新记录，这样前后两次查询的结果集就不会出现不相同的情况。由于主键具有唯一性，所以其他事务插入 id = 1 的时候，会因为主键冲突，导致无法插入 id = 1 的新记录。这样事务 A 在多次查询 id = 1 的记录的时候，不会出现前后两次查询的结果集不同，也就避免了幻读的问题。由于对 id = 1 加了记录锁，其他事务无法删除该记录，这样事务 A 在多次查询 id = 1 的记录的时候，不会出现前后两次查询的结果集不同，也就避免了幻读的问题。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;例子二（唯一索引等值查询的记录不存在）：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126002.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126002.png&#34;
 	width=&#34;1426&#34;
 	height=&#34;794&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126002_hu8675022682683982074.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126002_hu1781544577266831397.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126002_hu8675022682683982074.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126002_hu1781544577266831397.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1836,10 +1836,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 1、 ≥ 的范围查询，如果等值查询的记录存在于表中，那么该记录的索引中的临键锁会退化成记录锁。&lt;br&gt;
 2、 &amp;lt; ≤ 的范围查询，如果等值查询的记录不存在于表中，那么该记录的索引中的临键锁会退化成间隙锁。&lt;br&gt;
 3、 &amp;lt; 的范围查询，如果等值查询的记录存在于表中，那么该记录的索引中的临键锁会退化成间隙锁。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126003.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126003.png&#34;
 	width=&#34;1922&#34;
 	height=&#34;1254&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126003_hu16822112710305907095.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126003_hu18032318401685959085.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126003_hu16822112710305907095.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126003_hu18032318401685959085.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1848,10 +1848,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 		data-flex-basis=&#34;367px&#34;
 	
 &gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126004.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126004.png&#34;
 	width=&#34;1748&#34;
 	height=&#34;1216&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126004_hu8091256317095004106.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126004_hu9531261472676249752.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126004_hu8091256317095004106.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126004_hu9531261472676249752.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1860,10 +1860,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 		data-flex-basis=&#34;345px&#34;
 	
 &gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126005.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126005.png&#34;
 	width=&#34;1750&#34;
 	height=&#34;1232&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126005_hu5542415705999545615.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126005_hu11422447739936969598.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126005_hu5542415705999545615.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126005_hu11422447739936969598.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1872,10 +1872,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 		data-flex-basis=&#34;340px&#34;
 	
 &gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126006.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126006.png&#34;
 	width=&#34;2118&#34;
 	height=&#34;954&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126006_hu13351492181592350046.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126006_hu16928576927698892145.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126006_hu13351492181592350046.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126006_hu16928576927698892145.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1884,10 +1884,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 		data-flex-basis=&#34;532px&#34;
 	
 &gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126007.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126007.png&#34;
 	width=&#34;1930&#34;
 	height=&#34;1160&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126007_hu1431897367359571071.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126007_hu3198704526008522536.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126007_hu1431897367359571071.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126007_hu3198704526008522536.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1901,10 +1901,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 　　1、当查询的记录存在时，由于不是唯一索引，所以肯定存在索引值相同的记录，于是非唯一索引等值查询的过程是一个扫描的过程，直到扫描到第一个不符合条件的二级索引记录就停止扫描，然后在扫描的过程中，对扫描到的二级索引记录加的是临键锁，而对于第一个不符合条件的二级索引记录，该二级索引的临键锁会退化成间隙锁。同时，在符合查询条件的记录的主键索引上加记录锁。&lt;br&gt;
 　　2、当查询的记录不存在时，扫描到第一条不符合条件的二级索引记录，该二级索引的临键锁会退化成间隙锁。因为不存在满足查询条件的记录，所以不会对主键索引加锁。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;例子一（非唯一索引等值查询的记录存在）：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126009.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126009.png&#34;
 	width=&#34;1752&#34;
 	height=&#34;1028&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126009_hu16014360423425089613.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126009_hu10556878660554004298.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126009_hu16014360423425089613.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126009_hu10556878660554004298.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1913,10 +1913,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 		data-flex-basis=&#34;409px&#34;
 	
 &gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126010.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126010.png&#34;
 	width=&#34;1752&#34;
 	height=&#34;902&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126010_hu12641739687089062116.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126010_hu5652647128683355360.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126010_hu12641739687089062116.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126010_hu5652647128683355360.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1925,10 +1925,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 		data-flex-basis=&#34;466px&#34;
 	
 &gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126011.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126011.png&#34;
 	width=&#34;1752&#34;
 	height=&#34;436&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126011_hu9559365528666447908.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126011_hu9705217484884445366.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126011_hu9559365528666447908.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126011_hu9705217484884445366.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1938,10 +1938,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 	
 &gt;&lt;/p&gt;
 &lt;p&gt;例子二（非唯一索引等值查询的记录不存在）：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126008.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126008.png&#34;
 	width=&#34;1748&#34;
 	height=&#34;1236&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126008_hu13989882450069698861.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126008_hu1398602922887044310.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126008_hu13989882450069698861.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126008_hu1398602922887044310.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1952,10 +1952,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 &gt;&lt;/p&gt;
 &lt;h4 id=&#34;非唯一索引范围查询&#34;&gt;非唯一索引范围查询
 &lt;/h4&gt;&lt;p&gt;非唯一索引进行范围查询时，对二级索引记录加锁都是加临键锁。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126012.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126012.png&#34;
 	width=&#34;1934&#34;
 	height=&#34;1258&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126012_hu16575037378462483928.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126012_hu3369142666276175730.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126012_hu16575037378462483928.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126012_hu3369142666276175730.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -2116,10 +2116,10 @@ InnoDB 引擎通过什么技术来保证事务的这四个特性：&lt;br&gt;
 &lt;/table&gt;
 &lt;p&gt;存在两条订单为 1007 的记录（幻读）&lt;/p&gt;
 &lt;h4 id=&#34;为什么发生死锁&#34;&gt;为什么发生死锁
-&lt;/h4&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126013.png&#34;
+&lt;/h4&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126013.png&#34;
 	width=&#34;1980&#34;
 	height=&#34;834&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126013_hu2159447092032661961.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126013_hu9662104371795128445.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126013_hu2159447092032661961.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261126013_hu9662104371795128445.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -2258,10 +2258,10 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
 　　2、实现 MVCC（多版本并发控制）关键因素之一。MVCC 是通过 ReadView + undo log 实现的。undo log 为每条记录保存多份历史数据，MySQL 在执行快照读（普通 select 语句）的时候，会根据事务的 Read View 里的信息，顺着 undo log 的版本链找到满足其可见性的记录。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;undo log 是如何回滚的？&lt;br&gt;
 　　undo log 是一种用于撤销回退的日志。在事务没提交之前，MySQL 会先记录更新前的数据到 undo log 日志文件里面，当事务回滚时，可以利用 undo log 来进行回滚。如下图：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128004.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128004.png&#34;
 	width=&#34;654&#34;
 	height=&#34;1048&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128004_hu1375483008635551330.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128004_hu6136979314332505489.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128004_hu1375483008635551330.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128004_hu6136979314332505489.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -2278,10 +2278,10 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
 　　一条记录的每一次更新操作产生的 undo log 格式都有一个 roll_pointer 指针和一个 trx_id 事务 id&lt;br&gt;
 　　通过 trx_id 可以知道该记录是被哪个事务修改的&lt;br&gt;
 　　通过 roll_pointer 指针可以将这些 undo log 串成一个链表，这个链表就被称为版本链&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128003.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128003.png&#34;
 	width=&#34;1600&#34;
 	height=&#34;586&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128003_hu10490646868653508866.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128003_hu12156979961135808776.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128003_hu10490646868653508866.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128003_hu12156979961135808776.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -2293,10 +2293,10 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
 &lt;h4 id=&#34;buffer-pool缓冲池&#34;&gt;Buffer Pool（缓冲池）
 &lt;/h4&gt;&lt;p&gt;　　MySQL 的数据都是存在磁盘中的，那么我们要更新一条记录的时候，得先要从磁盘读取该记录，然后在内存中修改这条记录。那修改完这条记录是选择直接写回到磁盘，还是选择缓存起来呢？当然是缓存起来好，这样下次有查询语句命中了这条记录，直接读取缓存中的记录，就不需要从磁盘获取数据了。为此，InnoDB 存储引擎设计了一个缓冲池（Buffer Pool），来提高数据库的读写性能。&lt;br&gt;
 　　有了 Buffer Pool 后：当读取数据时，如果数据存在于 Buffer Pool 中，客户端就会直接读取 Buffer Pool 中的数据，否则再去磁盘中读取。当修改数据时，如果数据存在于 Buffer Pool 中，那直接修改 Buffer Pool 中数据所在的页，然后将其页设置为脏页（该页的内存数据和磁盘上的数据已经不一致），为了减少磁盘 I/O，不会立即将脏页写入磁盘，后续由后台线程选择一个合适的时机将脏页写入到磁盘。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128001.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128001.png&#34;
 	width=&#34;1494&#34;
 	height=&#34;1065&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128001_hu18427763043376806539.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128001_hu297771891223007945.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128001_hu18427763043376806539.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128001_hu297771891223007945.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -2306,10 +2306,10 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
 	
 &gt;&lt;/p&gt;
 &lt;p&gt;　　InnoDB 会把存储的数据划分为若干个 页 ，以页作为磁盘和内存交互的基本单位，一个页的默认大小为 16KB。因此，Buffer Pool 同样需要按 页 来划分。在 MySQL 启动的时候，InnoDB 会为 Buffer Pool 申请一片连续的内存空间，然后按照默认的 16KB 的大小划分出一个个的页，Buffer Pool 中的页就叫做缓存页。此时这些缓存页都是空闲的，之后随着程序的运行，才会有磁盘上的页被缓存到 Buffer Pool 中。所以，MySQL 刚启动的时候，你会观察到使用的虚拟内存空间很大，而使用到的物理内存空间却很小，这是因为只有这些虚拟内存被访问后，操作系统才会触发缺页中断，申请物理内存，接着将虚拟地址和物理地址建立映射关系。Buffer Pool 除了缓存 索引页 和 数据页 ，还包括了 Undo 页，插入缓存、自适应哈希索引、锁信息等等。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128002.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128002.png&#34;
 	width=&#34;1276&#34;
 	height=&#34;558&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128002_hu4237516839001739011.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128002_hu11468136688731617327.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128002_hu4237516839001739011.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128002_hu11468136688731617327.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -2324,10 +2324,10 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
 　　不是的。当我们查询一条记录时，InnoDB 是会把整个页的数据加载到 Buffer Pool 中，将页加载到 Buffer Pool 后，再通过页里的 页目录 去定位到某条具体的记录。&lt;br&gt;&lt;/p&gt;
 &lt;h4 id=&#34;redo-log重做日志&#34;&gt;redo log（重做日志）
 &lt;/h4&gt;&lt;p&gt;　　Buffer Pool 是提高了读写效率没错，但是问题来了，Buffer Pool 是基于内存的，而内存总是不可靠，万一断电重启，还没来得及落盘的脏页数据就会丢失。为了防止断电导致数据丢失的问题，当有一条记录需要更新的时候，InnoDB 引擎就会先更新内存（同时标记为脏页），然后将本次对这个页的修改以 redo log 的形式记录下来，这个时候更新就算完成了。后续，InnoDB 引擎会在适当的时候，由后台线程将缓存在 Buffer Pool 的脏页刷新到磁盘里，这就是 WAL（Write-Ahead Logging）技术。WAL 技术指的是，MySQL 的写操作并不是立刻写到磁盘上，而是先写日志，然后在合适的时间再写到磁盘上。过程如下图：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128005.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128005.png&#34;
 	width=&#34;1368&#34;
 	height=&#34;1038&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128005_hu5335942272932025774.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128005_hu6740435331301391461.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128005_hu5335942272932025774.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128005_hu6740435331301391461.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -2346,10 +2346,10 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
 　　redo log 记录了此次事务 修改后 的数据状态，记录的是更新之后的值，主要用于事务崩溃恢复，保证事务的持久性。&lt;br&gt;
 　　事务提交之前发生了崩溃（这里的崩溃不是宕机崩溃，而是事务执行错误，mysql 还是正常运行的），重启后会通过 undo log 回滚事务。&lt;br&gt;
 　　事务提交之后发生了崩溃（这里的崩溃是宕机崩溃），重启后会通过 redo log 恢复事务。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128006.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128006.png&#34;
 	width=&#34;942&#34;
 	height=&#34;1006&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128006_hu3264611635004023459.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128006_hu10911582163559510218.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128006_hu3264611635004023459.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128006_hu10911582163559510218.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -2380,10 +2380,10 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
 　　　　当设置该参数为 0 时，表示每次事务提交时，还是将 redo log 留在 redo log buffer 中 ，该模式下在事务提交时不会主动触发写入磁盘的操作。&lt;br&gt;
 　　　　当设置该参数为 1 时，表示每次事务提交时，都将缓存在 redo log buffer 里的 redo log 直接持久化到磁盘，这样可以保证 MySQL 异常重启之后数据不会丢失。&lt;br&gt;
 　　　　当设置该参数为 2 时，表示每次事务提交时，都只是缓存在 redo log buffer 里的 redo log 写到 redo log 文件，注意写入到 redo log 文件并不意味着写入到了磁盘，因为操作系统的文件系统中有个 Page Cache，Page Cache 是专门用来缓存文件数据的，所以写入 redo log 文件意味着写入到了操作系统的文件缓存。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128007.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128007.png&#34;
 	width=&#34;1122&#34;
 	height=&#34;1014&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128007_hu6678456337111266364.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128007_hu7571900628390920029.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128007_hu6678456337111266364.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128007_hu7571900628390920029.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -2396,10 +2396,10 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
 　　InnoDB 的后台线程每隔 1 秒：&lt;br&gt;
 　　　　针对参数 0：会把缓存在 redo log buffer 中的 redo log ，通过调用 write() 写到操作系统的 Page Cache，然后调用 fsync() 持久化到磁盘。所以参数为 0 的策略，MySQL 进程的崩溃会导致上一秒钟所有事务数据的丢失。&lt;br&gt;
 　　　　针对参数 2：调用 fsync，将缓存在操作系统中 Page Cache 里的 redo log 持久化到磁盘。所以参数为 2 的策略，较取值为 0 情况下更安全，因为 MySQL 进程的崩溃并不会丢失数据，只有在操作系统崩溃或者系统断电的情况下，上一秒钟所有事务数据才可能丢失。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128008.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128008.png&#34;
 	width=&#34;1398&#34;
 	height=&#34;1112&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128008_hu8233889508912178784.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128008_hu13957329752100327278.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128008_hu8233889508912178784.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128008_hu13957329752100327278.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -2414,10 +2414,10 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
 在一些对数据安全性要求比较高的场景中，参数需要设置为 1。在一些可以容忍数据库崩溃时丢失 1s 数据的场景中，我们可以将该值设置为 0，这样可以明显地减少日志同步到磁盘的 I/O 操作。安全性和性能折中的方案就是参数 2，虽然参数 2 没有参数 0 的性能高，但是数据安全性方面比参数 0 强，因为参数 2 只要操作系统不宕机，即使数据库崩溃了，也不会丢失数据，同时性能方面比参数 1 高。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;redo log 写满了怎么办？&lt;br&gt;
 　　默认情况下，InnoDB 存储引擎有 1 个重做日志文件组(redo log Group)，重做日志文件组由有 2 个 redo log 文件组成，这两个 redo 日志的文件名叫：ib_logfile0 和 ib_logfile1。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128009.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128009.png&#34;
 	width=&#34;1434&#34;
 	height=&#34;422&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128009_hu1381419114743022906.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128009_hu13881296644238369327.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128009_hu1381419114743022906.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128009_hu13881296644238369327.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -2428,10 +2428,10 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
 &gt;&lt;/p&gt;
 &lt;p&gt;　　在重做日志组中，每个 redo log File 的大小是固定且一致的。重做日志文件组是以循环写的方式工作的，从头开始写，写到末尾就又回到开头，相当于一个环形。所以 InnoDB 存储引擎会先写 ib_logfile0 文件，当 ib_logfile0 文件被写满的时候，会切换至 ib_logfile1 文件，当 ib_logfile1 文件也被写满时，会切换回 ib_logfile0 文件。&lt;br&gt;
 　　redo log 是为了防止 Buffer Pool 中的脏页丢失而设计的，那么如果随着系统运行，Buffer Pool 的脏页刷新到了磁盘中，那么 redo log 对应的记录也就没用了，这时候我们擦除这些旧记录，以腾出空间记录新的更新操作。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128010.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128010.png&#34;
 	width=&#34;1120&#34;
 	height=&#34;836&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128010_hu15720587909336086647.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128010_hu1646218577096602288.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128010_hu15720587909336086647.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261128010_hu1646218577096602288.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -2476,10 +2476,10 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
 　　3、可以在从库中执行备份，以避免备份期间影响主库服务。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;主从复制是如何实现？&lt;br&gt;
 　　MySQL 的主从复制依赖于 binlog，记录 MySQL 上的所有变化并以二进制形式保存在磁盘上。复制的过程就是将 binlog 中的数据从主库传输到从库上。这个过程一般是异步的，主库上执行事务操作的线程不会等待复制 binlog 的线程同步完成。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129001.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129001.png&#34;
 	width=&#34;2110&#34;
 	height=&#34;874&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129001_hu4378176900731498118.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129001_hu16323804927918341099.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129001_hu4378176900731498118.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129001_hu16323804927918341099.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -2507,10 +2507,10 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
 　　事务执行过程中，先把日志写到 binlog cache（Server 层的 cache），事务提交的时候，再把 binlog cache 写到 binlog 文件中。一个事务的 binlog 是不能被拆开的，因此无论这个事务有多大（比如有很多条语句），也要保证一次性写入。这是因为有一个线程只能同时有一个事务在执行的设定，所以每当执行一个 begin/start transaction 的时候，就会默认提交上一个事务，这样如果一个事务的 binlog 被拆开的时候，在备库执行就会被当做多个事务分段执行，这样破坏了原子性，是有问题的。&lt;br&gt;
 　　MySQL 给每个线程分配了一片内存用于缓冲 binlog ，该内存叫 binlog cache，参数 binlog_cache_size 用于控制单个线程内 binlog cache 所占内存的大小。如果超过了这个参数规定的大小，就要暂存到磁盘。&lt;br&gt;
 　　在事务提交的时候，执行器把 binlog cache 里的完整事务写入到 binlog 文件中，并清空 binlog cache。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129003.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129003.png&#34;
 	width=&#34;1326&#34;
 	height=&#34;850&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129003_hu5505317206423618587.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129003_hu13766955865422578839.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129003_hu5505317206423618587.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129003_hu13766955865422578839.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -2563,10 +2563,10 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
 &lt;h4 id=&#34;两阶段提交的过程是怎样的&#34;&gt;两阶段提交的过程是怎样的？
 &lt;/h4&gt;&lt;p&gt;　　在 MySQL 的 InnoDB 存储引擎中，开启 binlog 的情况下，MySQL 会同时维护 binlog 日志与 InnoDB 的 redo log，为了保证这两个日志的一致性，MySQL 使用了内部 XA 事务（也有外部 XA 事务，跟本文不相关，暂时不介绍），内部 XA 事务由 binlog 作为协调者，存储引擎是参与者。&lt;br&gt;
 　　当客户端执行 commit 语句或者在自动提交的情况下，MySQL 内部开启一个 XA 事务，分两阶段来完成 XA 事务的提交，如下图：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129004.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129004.png&#34;
 	width=&#34;1762&#34;
 	height=&#34;1156&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129004_hu16997161185275242609.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129004_hu1060543371096268396.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129004_hu16997161185275242609.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129004_hu1060543371096268396.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -2583,10 +2583,10 @@ binlog（归档日志）：是Server层生成的日志，主要用于数据备�
 　　磁盘 I/O 次数高：对于 双 1 配置，每个事务提交都会进行两次 fsync（刷盘），一次是 redo log 刷盘，另一次是 binlog 刷盘。&lt;br&gt;
 　　锁竞争激烈：两阶段提交虽然能够保证 单事务 两个日志的内容一致，但在 多事务 的情况下，却不能保证两者的提交顺序一致，因此，在两阶段提交的流程基础上，还需要加一个锁来保证提交的原子性，从而保证多事务的情况下，两个日志的提交顺序一致。&lt;br&gt;&lt;/p&gt;
 &lt;h4 id=&#34;在两阶段提交的不同时刻mysql-异常重启会出现什么现象&#34;&gt;在两阶段提交的不同时刻，MySQL 异常重启会出现什么现象？
-&lt;/h4&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129005.png&#34;
+&lt;/h4&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129005.png&#34;
 	width=&#34;1748&#34;
 	height=&#34;1130&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129005_hu16588295787499979188.png 480w, https://CY1218-coder.github.io/p/mysql%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129005_hu15011740083801865708.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129005_hu16588295787499979188.png 480w, https://CY1218-coder.github.io/p/mysql-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261129005_hu15011740083801865708.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	

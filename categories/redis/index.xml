@@ -8,11 +8,11 @@
         <language>zh-cn</language>
         <copyright>CY1218-coder</copyright>
         <lastBuildDate>Sun, 01 Nov 2026 20:50:49 +0800</lastBuildDate><atom:link href="https://CY1218-coder.github.io/categories/redis/index.xml" rel="self" type="application/rss+xml" /><item>
-        <title>Redis核心知识</title>
-        <link>https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/</link>
+        <title>Redis 核心知识</title>
+        <link>https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/</link>
         <pubDate>Sun, 01 Nov 2026 20:50:49 +0800</pubDate>
         
-        <guid>https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/</guid>
+        <guid>https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/</guid>
         <description>&lt;hr&gt;
 &lt;h2 id=&#34;认识-redis&#34;&gt;认识 Redis
 &lt;/h2&gt;&lt;h3 id=&#34;什么是-redis&#34;&gt;什么是 Redis？
@@ -31,10 +31,10 @@
 &lt;h2 id=&#34;redis-数据结构&#34;&gt;Redis 数据结构
 &lt;/h2&gt;&lt;h3 id=&#34;string&#34;&gt;String
 &lt;/h3&gt;&lt;p&gt;　　String 是最基本的 key-value 结构，key 是唯一标识，value 是具体的值，value 其实不仅是字符串，也可以是数字（整数或浮点数），value 最多可以容纳的数据长度是 512M。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261130001.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261130001.png&#34;
 	width=&#34;2258&#34;
 	height=&#34;772&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261130001_hu4787332770151598927.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261130001_hu9375590172455735683.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261130001_hu4787332770151598927.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261130001_hu9375590172455735683.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -139,10 +139,10 @@ px 10000 表示设置 lock_key 的过期时间为 10000ms，这是为了避免�
 &lt;/div&gt;&lt;p&gt;这样一来，就通过使用 set 命令和 lua 脚本在 redis 单节点上完成了分布式锁的加锁和解锁。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;共享 Session 信息：通常我们在开发后台管理系统时，会使用 Session 来保存用户的会话（登录）状态，这些 Session 信息会被保存在服务器端，但这只适用于单系统应用，如果是分布式系统此模式将不再适用。&lt;br&gt;
 例如：用户一的 Session 信息被存储在服务器一，但第二次访问时用户一被分配到服务器二，这个时候服务器并没有用户一的 Session 信息，就会出现需要重复登录的问题，问题在于分布式系统每次会把请求随机分配到不同的服务器。分布式系统单独存储 Session 流程图：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202001.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202001.png&#34;
 	width=&#34;1144&#34;
 	height=&#34;456&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202001_hu10354747728855660974.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202001_hu12822990368557881782.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202001_hu10354747728855660974.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202001_hu12822990368557881782.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -152,10 +152,10 @@ px 10000 表示设置 lock_key 的过期时间为 10000ms，这是为了避免�
 	
 &gt;&lt;/p&gt;
 &lt;p&gt;因此需要借助 Redis 对这些 Session 信息进行统一的存储和管理，这样无论请求发送到那台服务器，服务器都会去同一个 Redis 获取相关的 Session 信息，这样就解决了分布式系统下 Session 存储的问题。分布式系统使用同一个 Redis 存储 Session 流程图：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202002.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202002.png&#34;
 	width=&#34;612&#34;
 	height=&#34;614&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202002_hu6386995322148129261.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202002_hu2451826747445406108.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202002_hu6386995322148129261.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202002_hu2451826747445406108.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -167,10 +167,10 @@ px 10000 表示设置 lock_key 的过期时间为 10000ms，这是为了避免�
 &lt;h3 id=&#34;list&#34;&gt;List
 &lt;/h3&gt;&lt;p&gt;List 列表是简单的字符串列表，按照插入顺序排序，可以从头部或尾部向 List 列表添加元素。&lt;br&gt;
 列表的最大长度为 2^32 - 1，也即每个列表支持超过 40 亿个元素。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202003.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202003.png&#34;
 	width=&#34;1910&#34;
 	height=&#34;774&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202003_hu10182896776305888074.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202003_hu1548460818134244171.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202003_hu10182896776305888074.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202003_hu1548460818134244171.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -184,10 +184,10 @@ px 10000 表示设置 lock_key 的过期时间为 10000ms，这是为了避免�
 1、如何满足消息保序需求？&lt;br&gt;
 List 本身就是按先进先出的顺序对数据进行存取的，所以，如果使用 List 作为消息队列保存消息的话，就已经能满足消息保序的需求了。&lt;br&gt;
 List 可以使用 lpush + rpop（或者反过来，rpush + lpop）命令实现消息队列。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202004.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202004.png&#34;
 	width=&#34;2378&#34;
 	height=&#34;498&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202004_hu16578292710269335514.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202004_hu1099338907050519889.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202004_hu16578292710269335514.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202004_hu1099338907050519889.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -200,10 +200,10 @@ List 可以使用 lpush + rpop（或者反过来，rpush + lpop）命令实现�
 消费者使用 rpop 依次读取队列的消息，先进先出。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;不过，在消费者读取数据时，有一个潜在的性能风险点。在生产者往 List 中写入数据时，List 并不会主动地通知消费者有新消息写入，如果消费者想要及时处理消息，就需要在程序中不停地调用 rpop 命令（比如使用一个 while(1) 循环）。如果有新消息写入，rpop 命令就会返回结果，否则，rpop 命令返回空值，再继续循环。所以，即使没有新消息写入 List，消费者也要不停地调用 rpop 命令，这就会导致消费者程序的 CPU 一直消耗在执行 rpop 命令上，带来不必要的性能损失。&lt;br&gt;
 为了解决这个问题，Redis 提供了 brpop 命令。brpop 命令也称为阻塞式读取，客户端在没有读到队列数据时，自动阻塞，直到有新的数据写入队列，再开始读取新数据。和消费者程序自己不停地调用 rpop 命令相比，这种方式能节省 CPU 开销。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202005.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202005.png&#34;
 	width=&#34;2130&#34;
 	height=&#34;1218&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202005_hu14730577675693949847.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202005_hu10933947041067283441.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202005_hu14730577675693949847.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261202005_hu10933947041067283441.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -235,10 +235,10 @@ List 可以使用 lpush + rpop（或者反过来，rpush + lpop）命令实现�
 &lt;h3 id=&#34;hash&#34;&gt;Hash
 &lt;/h3&gt;&lt;p&gt;Hash 是一个键值对（key - value）集合，适合存储对象。&lt;br&gt;
 其中 value 的形式如：value = [ {field1 , value1} , &amp;hellip; , {fieldN , valueN} ]&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205001.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205001.png&#34;
 	width=&#34;1060&#34;
 	height=&#34;368&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205001_hu13604697332114443770.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205001_hu2948176499919337115.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205001_hu13604697332114443770.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205001_hu2948176499919337115.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -279,10 +279,10 @@ List 可以使用 lpush + rpop（或者反过来，rpush + lpop）命令实现�
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;mi&#34;&gt;4&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt; &lt;span class=&#34;s2&#34;&gt;&amp;#34;15&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205002.png&#34;
+&lt;/div&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205002.png&#34;
 	width=&#34;922&#34;
 	height=&#34;442&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205002_hu3984150905892352540.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205002_hu9434494872225482940.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205002_hu3984150905892352540.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205002_hu9434494872225482940.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -296,10 +296,10 @@ List 可以使用 lpush + rpop（或者反过来，rpush + lpop）命令实现�
 &lt;h3 id=&#34;set&#34;&gt;Set
 &lt;/h3&gt;&lt;p&gt;Set 类型是一个 &lt;strong&gt;无序并且唯一&lt;/strong&gt; 的键值集合，它的存储顺序不会按照插入的先后顺序进行存储。
 一个集合最多可以存储 2^32 - 1 个元素。Set 类型除了支持集合内的增删改查，还支持多个集合取交集、并集、差集。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205003.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205003.png&#34;
 	width=&#34;1838&#34;
 	height=&#34;850&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205003_hu2796701400543668489.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205003_hu5978874239633417754.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205003_hu2796701400543668489.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205003_hu5978874239633417754.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -528,10 +528,10 @@ List 可以使用 lpush + rpop（或者反过来，rpush + lpop）命令实现�
 &lt;/div&gt;
 &lt;/div&gt;&lt;h3 id=&#34;zset&#34;&gt;Zset
 &lt;/h3&gt;&lt;p&gt;Zset 类型（有序集合类型）相比于 Set 类型多了一个排序属性 score（分值），对于有序集合 ZSet 来说，每个存储元素相当于有两个值组成的，一个是有序集合的元素值，一个是排序值。有序集合保留了集合不能有重复成员的特性（分值可以重复），但不同的是，有序集合中的元素可以排序。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205004.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205004.png&#34;
 	width=&#34;972&#34;
 	height=&#34;426&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205004_hu7647042035107785658.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205004_hu15545846423913162.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205004_hu7647042035107785658.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205004_hu15545846423913162.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -819,10 +819,10 @@ List 可以使用 lpush + rpop（或者反过来，rpush + lpop）命令实现�
 &lt;/div&gt;&lt;h3 id=&#34;bitmap&#34;&gt;BitMap
 &lt;/h3&gt;&lt;p&gt;　　BitMap（位图），是一串连续的二进制数组（0 和 1），可以通过偏移量（offset）定位元素。BitMap 通过最小的单位 bit 来进行 0|1 的设置，表示某个元素的值或者状态，时间复杂度为 O(1)。由于 bit 是计算机中最小的单位，使用它进行储存将非常节省空间，特别适合一些数据量大且使用二值统计的场景。&lt;br&gt;
 　　BitMap 类型非常适合二值状态统计的场景，这里的二值状态就是指集合元素的取值就只有 0 和 1 两种，在记录海量数据时，BitMap 能够有效地节省内存空间。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205005.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205005.png&#34;
 	width=&#34;1210&#34;
 	height=&#34;112&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205005_hu14845626170122628073.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205005_hu15776508855770610962.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205005_hu14845626170122628073.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261205005_hu15776508855770610962.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1101,10 +1101,10 @@ List 可以使用 lpush + rpop（或者反过来，rpush + lpop）命令实现�
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;　　Stream 的基础方法，使用 xadd 存入消息和 xread 循环阻塞读取消息的方式可以实现简易版的消息队列，交互流程如下图所示：&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206001.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206001.png&#34;
 	width=&#34;670&#34;
 	height=&#34;120&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206001_hu14676212822452295917.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206001_hu12386099448676878576.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206001_hu14676212822452295917.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206001_hu12386099448676878576.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1241,10 +1241,10 @@ List 可以使用 lpush + rpop（或者反过来，rpush + lpop）命令实现�
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;Stream 实现的消息队列，如何保证消费者在发生故障或宕机再次重启后，仍然可以读取未处理完的消息？&lt;br&gt;
 　　Streams 会自动使用内部队列（也称为 Pending List）留存消费组里每个消费者读取的消息，直到消费者使用 XACK 命令通知 Streams 消息已经处理完成。消费确认增加了消息的可靠性，一般在业务处理完成之后，需要执行 XACK 命令确认消息已经被消费完成，整个流程的执行如下图所示：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206002.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206002.png&#34;
 	width=&#34;1398&#34;
 	height=&#34;478&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206002_hu5691898043148161131.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206002_hu9248012088820381599.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206002_hu5691898043148161131.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206002_hu9248012088820381599.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1323,10 +1323,10 @@ List 可以使用 lpush + rpop（或者反过来，rpush + lpop）命令实现�
 　　例如执行 unlink key / flushdb async / flushall async 等命令，会把这些删除操作交给后台线程来执行，好处是不会导致 Redis 主线程卡顿。因此，当要删除一个大 key 的时候，不要使用 del 命令删除，因为 del 是在主线程处理的，这样会导致 Redis 主线程卡顿，因此我们应该使用 unlink 命令来异步删除大 key。&lt;br&gt;
 　　之所以 Redis 为 关闭文件、AOF 刷盘、释放内存 这些任务创建单独的线程来处理，是因为这些任务的操作都是很耗时的，如果把这些任务都放在主线程来处理，那么 Redis 主线程就很容易发生阻塞，这样就无法处理后续的请求了。&lt;br&gt;
 　　后台线程相当于一个消费者，生产者把耗时任务丢到任务队列中，消费者（BIO）不停轮询这个队列，拿出任务就去执行对应的方法即可。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206003.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206003.png&#34;
 	width=&#34;2168&#34;
 	height=&#34;1398&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206003_hu4629380066229933376.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206003_hu3157941878260105817.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206003_hu4629380066229933376.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206003_hu3157941878260105817.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1341,10 +1341,10 @@ List 可以使用 lpush + rpop（或者反过来，rpush + lpop）命令实现�
 　　BIO_LAZY_FREE，lazy free 任务队列：当队列有任务后，后台线程会 free(obj) 释放对象 / free(dict) 删除数据库所有对象 / free(skiplist) 释放跳表对象&lt;br&gt;&lt;/p&gt;
 &lt;h3 id=&#34;redis-单线程序模式是怎样的&#34;&gt;Redis 单线程序模式是怎样的？
 &lt;/h3&gt;&lt;p&gt;　　Redis 6.0 版本之前的单线模式如下图：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206004.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206004.png&#34;
 	width=&#34;1204&#34;
 	height=&#34;1144&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206004_hu5886081466053449450.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206004_hu7482240967332211410.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206004_hu5886081466053449450.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261206004_hu7482240967332211410.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1384,10 +1384,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 　　　　混合持久化方式：Redis 4.0 新增的方式，集成了 AOF 和 RDB 的优点&lt;br&gt;&lt;/p&gt;
 &lt;h3 id=&#34;aof-日志是如何实现的&#34;&gt;AOF 日志是如何实现的？
 &lt;/h3&gt;&lt;p&gt;　　Redis 在执行完一条写操作命令后，就会把该命令以追加的方式写入到一个文件里，然后 Redis 重启时，会读取该文件记录的命令，然后逐一执行命令的方式来进行数据恢复。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211001.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211001.png&#34;
 	width=&#34;1486&#34;
 	height=&#34;550&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211001_hu87836619950221945.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211001_hu13298919135811023843.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211001_hu87836619950221945.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211001_hu13298919135811023843.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1403,10 +1403,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 　　1、数据可能会丢失：执行写操作命令和记录日志是两个过程，那当 Redis 在还没来得及将命令写入到硬盘时，服务器发生宕机了，这个数据就会有丢失的风险。&lt;br&gt;
 　　2、可能阻塞其他操作：由于写操作命令执行成功后才记录到 AOF 日志，所以不会阻塞当前命令的执行，但因为 AOF 日志也是在主线程中执行，所以当 Redis 把日志文件写入磁盘的时候，还是会阻塞后续的操作无法执行。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;　　Redis 写入 AOF 日志的过程，如下图：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211002.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211002.png&#34;
 	width=&#34;584&#34;
 	height=&#34;992&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211002_hu374360046019500924.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211002_hu3294977677128852796.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211002_hu374360046019500924.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211002_hu3294977677128852796.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1420,10 +1420,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 　　Always：每次写操作命令执行完后，同步将 AOF 日志数据写回硬盘&lt;br&gt;
 　　Everysec：每次写操作命令执行完后，先将命令写入到 AOF 文件的内核缓冲区，然后每隔一秒将缓冲区里的内容写回到硬盘&lt;br&gt;
 　　No：每次写操作命令执行完后，先将命令写入到 AOF 文件的内核缓冲区，再由操作系统决定何时将缓冲区内容写回硬盘&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211003.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211003.png&#34;
 	width=&#34;1740&#34;
 	height=&#34;230&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211003_hu6326222915042624985.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211003_hu13930131911104827994.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211003_hu6326222915042624985.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211003_hu13930131911104827994.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1436,10 +1436,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 　　AOF 日志是一个文件，随着执行的写操作命令越来越多，文件的大小会越来越大。如果当 AOF 日志文件过大就会带来性能问题，比如重启 Redis 后，需要读 AOF 文件的内容以恢复数据，如果文件过大，整个恢复的过程就会很慢。所以，Redis 为了避免 AOF 文件越写越大，提供了 AOF 重写机制，当 AOF 文件的大小超过所设定的阈值后，Redis 就会启用 AOF 重写机制，来压缩 AOF 文件。
 　　AOF 重写机制是在重写时，读取当前数据库中的所有键值对，然后将每一个键值对用一条命令记录到「新的 AOF 文件」，等到全部记录完后，就将新的 AOF 文件替换掉现有的 AOF 文件。&lt;br&gt;
 　　例如：没有使用重写机制时，前后执行了 set name xiaolin 和 set name xiaolincoding 这两个命令，就会将这两个命令记录到 AOF 文件。但是在使用重写机制后，就会读取 name 最新的 value，然后用一条 set name xiaolincoding 命令记录到新的 AOF 文件，之前的第一个命令就没有必要记录了，因为它属于「历史」命令，没有作用了。这样一来，一个键值对在重写日志中只用一条命令就行了。重写工作完成后，就会将新的 AOF 文件覆盖现有的 AOF 文件，这就相当于压缩了 AOF 文件，使得 AOF 文件体积变小了。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211004.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211004.png&#34;
 	width=&#34;2222&#34;
 	height=&#34;576&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211004_hu8085440079105568234.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211004_hu16132358219511728902.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211004_hu8085440079105568234.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211004_hu16132358219511728902.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1480,10 +1480,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 &lt;/div&gt;&lt;p&gt;　　Redis 的快照是全量快照，也就是说每次执行快照，都是把内存中的「所有数据」都记录到磁盘中。所以执行快照是一个比较重的操作，如果频率太频繁，可能会对 Redis 性能产生影响。如果频率太低，服务器故障时，丢失的数据会更多。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;RDB 在执行快照的时候，数据能修改吗？&lt;br&gt;
 　　可以修改，执行 bgsave 过程中，Redis 依然可以继续处理操作命令的，也就是数据是能被修改的，关键的技术就在于写时复制技术（Copy-On-Write, COW）。执行 bgsave 命令的时候，会通过 fork() 创建子进程，此时子进程和父进程是共享同一片内存数据的，因为创建子进程的时候，会复制父进程的页表，但是页表指向的物理内存还是一个，此时如果主线程执行读操作，则主线程和 bgsave 子进程互相不影响。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211005.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211005.png&#34;
 	width=&#34;1024&#34;
 	height=&#34;952&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211005_hu5374501045182088519.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211005_hu13035784001278204552.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211005_hu5374501045182088519.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211005_hu13035784001278204552.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1493,10 +1493,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 	
 &gt;&lt;/p&gt;
 &lt;p&gt;　　如果主线程执行写操作，则被修改的数据会复制一份副本，然后 bgsave 子进程会把该副本数据写入 RDB 文件，在这个过程中，主线程仍然可以直接修改原来的数据。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211006.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211006.png&#34;
 	width=&#34;1290&#34;
 	height=&#34;952&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211006_hu7030189968661335255.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211006_hu5412983019983024089.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211006_hu7030189968661335255.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211006_hu5412983019983024089.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1509,10 +1509,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 &lt;/h3&gt;&lt;p&gt;　　AOF 优点是丢失数据少，但是数据恢复不快。RDB 优点是数据恢复速度快，但是快照的频率不好把握。频率太低，丢失的数据就会比较多，频率太高，就会影响性能。为了集成了两者的优点，Redis 4.0 提出了混合使用 AOF 日志和内存快照，也叫混合持久化，既保证了 Redis 重启速度，又降低数据丢失风险。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;　　混合持久化工作在 AOF 日志重写过程，当开启了混合持久化时，在 AOF 重写日志时，fork 出来的重写子进程会先将与主线程共享的内存数据以 RDB 方式写入到 AOF 文件，然后主线程处理的操作命令会被记录在重写缓冲区里，重写缓冲区里的增量命令会以 AOF 方式写入到 AOF 文件，写入完成后通知主进程将新的含有 RDB 格式和 AOF 格式的 AOF 文件替换旧的的 AOF 文件。也就是说，使用了混合持久化，AOF 文件的前半部分是 RDB 格式的全量数据，后半部分是 AOF 格式的增量数据。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;　　这样的好处在于，重启 Redis 加载数据的时候，由于前半部分是 RDB 内容，这样加载的时候速度会很快。加载完 RDB 的内容后，才会加载后半部分的 AOF 内容，这里的内容是 Redis 后台子进程重写 AOF 期间，主线程处理的操作命令，可以使得数据更少的丢失。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211007.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211007.png&#34;
 	width=&#34;1576&#34;
 	height=&#34;716&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211007_hu5475386697387210901.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211007_hu14642426834009503354.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211007_hu5475386697387210901.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211007_hu14642426834009503354.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1527,10 +1527,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 &lt;/h3&gt;&lt;p&gt;　　要想设计一个高可用的 Redis 服务，一定要从 Redis 的多服务节点来考虑，比如 Redis 的主从复制、哨兵模式、切片集群。&lt;br&gt;&lt;/p&gt;
 &lt;h4 id=&#34;主从复制&#34;&gt;主从复制
 &lt;/h4&gt;&lt;p&gt;　　主从复制是 Redis 高可用服务的最基础的保证，实现方案就是将从前的一台 Redis 服务器，同步数据到多台从 Redis 服务器上，即一主多从的模式，且主从服务器之间采用的是「读写分离」的方式。主服务器可以进行读写操作，当发生写操作时自动将写操作同步给从服务器，而从服务器一般是只读，并接受主服务器同步过来写操作命令，然后执行这条命令。也就是说，所有的数据修改只在主服务器上进行，然后将最新的数据同步给从服务器，这样就使得主从服务器的数据是一致的。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211008.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211008.png&#34;
 	width=&#34;1216&#34;
 	height=&#34;594&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211008_hu16447425902985424679.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211008_hu5625799797096556435.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211008_hu16447425902985424679.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211008_hu5625799797096556435.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1558,10 +1558,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 　　　　第一阶段是建立链接、协商同步。&lt;br&gt;
 　　　　第二阶段是主服务器同步数据给从服务器。&lt;br&gt;
 　　　　第三阶段是主服务器发送新写操作命令给从服务器。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211009.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211009.png&#34;
 	width=&#34;1448&#34;
 	height=&#34;768&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211009_hu779738322356903584.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211009_hu16893822746962354943.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211009_hu779738322356903584.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211009_hu16893822746962354943.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1589,10 +1589,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 　　接着，主服务器将 replication buffer 缓冲区里所记录的写操作命令发送给从服务器，从服务器执行来自主服务器 replication buffer 缓冲区里发来的命令，这时主从服务器的数据就一致了。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;至此，主从服务器的第一次同步的工作就完成了。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;　　主从服务器在完成第一次同步后，双方之间就会维护一个 TCP 连接。后续主服务器可以通过这个连接继续将写操作命令传播给从服务器，然后从服务器执行该命令，使得与主服务器的数据库状态相同。这个连接是长连接的，目的是避免频繁的 TCP 连接和断开带来的性能开销。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211010.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211010.png&#34;
 	width=&#34;1366&#34;
 	height=&#34;980&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211010_hu465237752765453151.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211010_hu15866667935747654699.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211010_hu465237752765453151.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211010_hu15866667935747654699.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1606,10 +1606,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 　　1、由于是通过 bgsave 命令来生成 RDB 文件的，那么主服务器就会忙于使用 fork() 创建子进程，如果主服务器的内存数据非大，在执行 fork() 函数时是会阻塞主线程的，从而使得 Redis 无法正常处理请求&lt;br&gt;
 　　2、传输 RDB 文件会占用主服务器的网络带宽，会对主服务器响应命令请求产生影响&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;　　要解决这个问题，可以让从服务器拥有自己的从服务器，它不仅可以接收主服务器的同步数据，自己也可以将数据同步给从服务器，组织形式如下图：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211011.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211011.png&#34;
 	width=&#34;1702&#34;
 	height=&#34;1038&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211011_hu5169879522799206878.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211011_hu15477628168620645313.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211011_hu5169879522799206878.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211011_hu15477628168620645313.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1633,10 +1633,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;　　主从服务器在完成第一次同步后，就会基于长连接进行命令传播。但是，网络可能会延迟，可能会断开。如果主从服务器间的网络连接断开了，那么就无法进行命令传播了，这时从服务器的数据就没办法和主服务器保持一致了，客户端就可能从 从服务器读到旧的数据。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211012.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211012.png&#34;
 	width=&#34;1358&#34;
 	height=&#34;1316&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211012_hu10536113626152988525.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211012_hu2835014784603130677.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211012_hu10536113626152988525.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211012_hu2835014784603130677.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1648,10 +1648,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 &lt;p&gt;如果此时断开的网络，又恢复正常了，要怎么继续保证主从服务器的数据一致性呢？&lt;br&gt;
 　　在 Redis 2.8 之前，如果主从服务器在命令同步时出现了网络断开又恢复的情况，从服务器就会和主服务器重新进行一次全量复制，很明显这样的开销太大了，必须要进行改进。所以，从 Redis 2.8 开始，网络断开又恢复后，从主从服务器会采用增量复制的方式继续同步，也就是只会把网络断开期间主服务器接收到的写操作命令，同步给从服务器。&lt;br&gt;
 　　网络恢复后的增量复制过程如下图：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211013.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211013.png&#34;
 	width=&#34;1150&#34;
 	height=&#34;1002&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211013_hu8840883771099167348.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211013_hu12058814086523132383.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211013_hu8840883771099167348.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211013_hu12058814086523132383.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1673,10 +1673,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 　　　　如果从服务器要读取的数据在 repl_backlog_buffer 缓冲区里，那么主服务器采用增量同步的方式&lt;br&gt;
 　　　　如果从服务器要读取的数据不存在 repl_backlog_buffer 缓冲区里，那么主服务器采用全量同步的方式&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;　　当主服务器在 repl_backlog_buffer 中找到主从服务器差异（增量）的数据后，就会将增量的数据写入到 replication buffer 缓冲区（它是缓存将要传播给从服务器的命令）&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211014.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211014.png&#34;
 	width=&#34;1758&#34;
 	height=&#34;626&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211014_hu9551730203907273954.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211014_hu14598334328503510654.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211014_hu9551730203907273954.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261211014_hu14598334328503510654.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1690,10 +1690,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 &lt;/h4&gt;&lt;p&gt;　　在 Redis 的主从架构中，由于主从模式是读写分离的，如果主节点（master）挂了，那么将没有主节点来服务客户端的写操作请求，也没有主节点给从节点（slave）进行数据同步了。&lt;br&gt;
 　　这时如果要恢复服务的话，需要人工介入，选择一个「从节点」切换为「主节点」，然后让其他从节点指向新的主节点，同时还需要通知上游那些连接 Redis 主节点的客户端，将其配置中的主节点 IP 地址更新为「新主节点」的 IP 地址。&lt;br&gt;
 　　这样做有点麻烦，要是有一个节点能监控「主节点」的状态，当发现主节点挂了，它自动将一个「从节点」切换为「主节点」的话，那可以节省很多事情！&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227001.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227001.png&#34;
 	width=&#34;1216&#34;
 	height=&#34;643&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227001_hu8163510482634332030.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227001_hu2155550229414401837.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227001_hu8163510482634332030.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227001_hu2155550229414401837.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1708,10 +1708,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 　　哨兵节点主要负责三件事情：监控、选主、通知。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;如何判断主节点真的故障了？&lt;br&gt;
 　　哨兵会每隔 1 秒给所有主从节点发送 PING 命令，当主从节点收到 PING 命令后，会发送一个响应命令给哨兵，这样就可以判断它们是否在正常运行。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227002.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227002.png&#34;
 	width=&#34;1394&#34;
 	height=&#34;808&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227002_hu17589601355442575640.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227002_hu2850366945478434742.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227002_hu17589601355442575640.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227002_hu2850366945478434742.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1726,10 +1726,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 　　所以，为了减少误判的情况，哨兵在部署的时候不会只部署一个节点，而是用多个节点部署成哨兵集群（最少需要三台机器来部署哨兵集群），通过多个哨兵节点一起判断，就可以避免单个哨兵因为自身网络状况不好，而误判主节点下线的情况。同时，多个哨兵的网络同时不稳定的概率较小，由它们一起做决策，误判率也能降低。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;具体是怎么判定主节点为「客观下线」的呢？&lt;br&gt;
 　　当一个哨兵判断主节点为「主观下线」后，就会向其他哨兵发起命令，其他哨兵收到这个命令后，就会根据自身和主节点的网络状况，做出赞成投票或者拒绝投票的响应。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227003.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227003.png&#34;
 	width=&#34;1580&#34;
 	height=&#34;944&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227003_hu11146200080396873726.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227003_hu4922461287257087345.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227003_hu11146200080396873726.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227003_hu4922461287257087345.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1748,10 +1748,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 &lt;p&gt;那谁来作为候选者呢？&lt;br&gt;
 　　谁判断主节点为「客观下线」，谁就是候选者，所谓的候选者就是想当 Leader 的哨兵。&lt;br&gt;
 　　举个例子，假设有三个哨兵。当哨兵 B 先判断到主节点「主观下线」后，就会给其他实例发送 is-master-down-by-addr 命令。接着，其他哨兵会根据自己和主节点的网络连接情况，做出赞成投票或者拒绝投票的响应。当哨兵 B 收到赞成票数达到哨兵配置文件中的 quorum 配置项设定的值后，就会将主节点标记为「客观下线」，此时的哨兵 B 就是一个 Leader 候选者。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227004.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227004.png&#34;
 	width=&#34;1430&#34;
 	height=&#34;1130&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227004_hu9787011862133937553.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227004_hu5502335485260945923.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227004_hu9787011862133937553.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227004_hu5502335485260945923.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1782,10 +1782,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 　　所以，quorum 的值建议设置为哨兵个数的一半再加 1，例如 3 个哨兵就设置 2，5 个哨兵设置为 3，而且哨兵节点的数量应该是奇数。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;主从故障转移的过程是怎样的？&lt;br&gt;
 　　在哨兵集群中通过投票的方式，选举出了哨兵 leader 后，就可以进行主从故障转移的过程了，如下图：&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227005.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227005.png&#34;
 	width=&#34;2286&#34;
 	height=&#34;564&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227005_hu1038733405584665196.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227005_hu14206772675034042871.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227005_hu1038733405584665196.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227005_hu14206772675034042871.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	
@@ -1813,10 +1813,10 @@ Redis 初始化的时候，会做下面这几件事情：&lt;br&gt;
 　　平均分配：在使用 cluster create 命令创建 Redis 集群时，Redis 会自动把所有哈希槽平均分布到集群节点上。比如集群中有 9 个节点，则每个节点上槽的个数为 16384/9 个。&lt;br&gt;
 　　手动分配：可以使用 cluster meet 命令手动建立节点间的连接，组成集群，再使用 cluster addslots 命令，指定每个节点上的哈希槽个数。&lt;br&gt;&lt;/p&gt;
 &lt;p&gt;为了方便理解，通过一张图来解释数据、哈希槽，以及节点三者的映射分布关系。&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227006.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227006.png&#34;
 	width=&#34;1556&#34;
 	height=&#34;808&#34;
-	srcset=&#34;https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227006_hu17961510957917471239.png 480w, https://CY1218-coder.github.io/p/redis%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227006_hu17955356426266356576.png 1024w&#34;
+	srcset=&#34;https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227006_hu17961510957917471239.png 480w, https://CY1218-coder.github.io/p/redis-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261227006_hu17955356426266356576.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
 	

@@ -7,7 +7,15 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>CY1218-coder</copyright>
-        <lastBuildDate>Sun, 01 Nov 2026 20:50:49 +0800</lastBuildDate><atom:link href="https://CY1218-coder.github.io/categories/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Mon, 28 Dec 2026 10:10:00 +0800</lastBuildDate><atom:link href="https://CY1218-coder.github.io/categories/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>MQ</title>
+        <link>https://CY1218-coder.github.io/categories/mq/</link>
+        <pubDate>Mon, 28 Dec 2026 10:10:00 +0800</pubDate>
+        
+        <guid>https://CY1218-coder.github.io/categories/mq/</guid>
+        <description></description>
+        </item>
+        <item>
         <title>Redis</title>
         <link>https://CY1218-coder.github.io/categories/redis/</link>
         <pubDate>Sun, 01 Nov 2026 20:50:49 +0800</pubDate>

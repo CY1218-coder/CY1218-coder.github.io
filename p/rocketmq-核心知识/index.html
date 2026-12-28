@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="MQ概述 什么是消息队列？ Message Queue（消息队列），是在消息的传输过程中保存消息的容器。多用于分布式系统之间进行通信。 队列：数据结构的一种，特">
+<title>RocketMQ 核心知识</title>
+
+<link rel='canonical' href='https://CY1218-coder.github.io/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/'>
+
+<link rel="stylesheet" href="/scss/style.min.8f2279a476e43af745c7576857636da7b064f9fefc63c1ee790db6bcfaf35bf7.css"><meta property='og:title' content="RocketMQ 核心知识">
+<meta property='og:description' content="MQ概述 什么是消息队列？ Message Queue（消息队列），是在消息的传输过程中保存消息的容器。多用于分布式系统之间进行通信。 队列：数据结构的一种，特">
+<meta property='og:url' content='https://CY1218-coder.github.io/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/'>
+<meta property='og:site_name' content='CY1218-coder'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-12-28T10:10:00&#43;08:00'/><meta property='article:modified_time' content='2026-12-28T17:46:54&#43;08:00'/>
+<meta name="twitter:title" content="RocketMQ 核心知识">
+<meta name="twitter:description" content="MQ概述 什么是消息队列？ Message Queue（消息队列），是在消息的传输过程中保存消息的容器。多用于分布式系统之间进行通信。 队列：数据结构的一种，特">
+    <link rel="shortcut icon" href="/favicon.ico" />
+
+  
+
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            localStorage.setItem(colorSchemeKey, "dark");
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+            
+            <figure class="site-avatar">
+                <a href="/">
+                
+                    
+                    
+                    
+                        
+                        <img src="/img/avatar_hu3710905574449915030.png" width="300"
+                            height="315" class="site-logo" loading="lazy" alt="Avatar">
+                    
+                
+                </a>
+                
+                    <span class="emoji">🔞</span>
+                
+            </figure>
+            
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">CY1218-coder</a></h1>
+            <h2 class="site-description">
+南京邮电大学-计算机硕
+沈阳化工大学-计算机本</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://github.com/CY1218-coder'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://leetcode.cn/u/yi-ke-xiao-bai-cai-kd/'
+                        target="_blank"
+                        title="Leetcode"
+                        rel="me"
+                    >
+                        
+                        
+                            <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+<svg fill="#000000" width="800px" height="800px" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <path d="M21.469 23.907l-3.595 3.473c-0.624 0.625-1.484 0.885-2.432 0.885s-1.807-0.26-2.432-0.885l-5.776-5.812c-0.62-0.625-0.937-1.537-0.937-2.485 0-0.952 0.317-1.812 0.937-2.432l5.76-5.844c0.62-0.619 1.5-0.859 2.448-0.859s1.808 0.26 2.432 0.885l3.595 3.473c0.687 0.688 1.823 0.663 2.536-0.052 0.708-0.713 0.735-1.848 0.047-2.536l-3.473-3.511c-0.901-0.891-2.032-1.505-3.261-1.787l3.287-3.333c0.688-0.687 0.667-1.823-0.047-2.536s-1.849-0.735-2.536-0.052l-13.469 13.469c-1.307 1.312-1.989 3.113-1.989 5.113 0 1.996 0.683 3.86 1.989 5.168l5.797 5.812c1.307 1.307 3.115 1.937 5.115 1.937 1.995 0 3.801-0.683 5.109-1.989l3.479-3.521c0.688-0.683 0.661-1.817-0.052-2.531s-1.849-0.74-2.531-0.052zM27.749 17.349h-13.531c-0.932 0-1.692 0.801-1.692 1.791 0 0.991 0.76 1.797 1.692 1.797h13.531c0.933 0 1.693-0.807 1.693-1.797 0-0.989-0.76-1.791-1.693-1.791z"/>
+</svg>
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/resume/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>简历</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>归档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E9%93%BE%E6%8E%A5/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>链接</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#mq概述">MQ概述</a>
+      <ol>
+        <li><a href="#什么是消息队列">什么是消息队列？</a></li>
+        <li><a href="#消息队列的优势">消息队列的优势</a>
+          <ol>
+            <li><a href="#应用解耦">应用解耦</a></li>
+            <li><a href="#异步提速">异步提速</a></li>
+            <li><a href="#削峰填谷">削峰填谷</a></li>
+          </ol>
+        </li>
+        <li><a href="#消息队列的劣势">消息队列的劣势</a>
+          <ol>
+            <li><a href="#系统可用性降低">系统可用性降低</a></li>
+            <li><a href="#系统复杂度提高">系统复杂度提高</a></li>
+            <li><a href="#一致性问题">一致性问题</a></li>
+          </ol>
+        </li>
+        <li><a href="#消息队列怎么选型">消息队列怎么选型？</a></li>
+      </ol>
+    </li>
+    <li><a href="#rocketmq">RocketMQ</a>
+      <ol>
+        <li><a href="#工作原理">工作原理</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            <a href="/categories/mq/" >
+                MQ
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/">RocketMQ 核心知识</a>
+        </h2>
+
+        
+    </div>
+
+    
+    
+    
+    
+    
+    <footer class="article-time">
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published">2026-12-28</time>
+            </div>
+        
+
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <time class="article-time--modified" datetime="2026-12-28T17:46:54&#43;08:00">最后更新于 2026-12-28</time>
+            </div>
+        
+
+        
+    </footer>
+    
+
+    
+</div>
+
+</header>
+
+    <section class="article-content">
+    
+    
+    <hr>
+<h2 id="mq概述">MQ概述
+</h2><h3 id="什么是消息队列">什么是消息队列？
+</h3><p>Message Queue（消息队列），是在消息的传输过程中保存消息的容器。多用于分布式系统之间进行通信。<br>
+队列：数据结构的一种，特征为 先进先出 。<br></p>
+<p><img src="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261228001.png"
+	width="1763"
+	height="505"
+	srcset="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261228001_hu17251564266489891257.png 480w, /p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261228001_hu6941402441444423006.png 1024w"
+	loading="lazy"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="349"
+		data-flex-basis="837px"
+	
+></p>
+<h3 id="消息队列的优势">消息队列的优势
+</h3><p>　　1、应用解耦：提高系统容错性和可维护性<br>
+　　2、异步提速：提升用户体验和系统吞吐量<br>
+　　3、削峰填谷：提高系统稳定性<br></p>
+<h4 id="应用解耦">应用解耦
+</h4><p><img src="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261228002.png"
+	width="1763"
+	height="502"
+	srcset="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261228002_hu8508344528926519756.png 480w, /p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261228002_hu5709548400146165164.png 1024w"
+	loading="lazy"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="351"
+		data-flex-basis="842px"
+	
+></p>
+<p>　　解耦：把绑在一起的系统拆开。<br>
+　　在没有 MQ 的时候，假设我们做个电商系统，用户付完款后，系统要干好几件事：触发发货、发优惠券、加积分、还要发短信通知。如果订单系统直接用 RPC 调用去挨个通知这些子系统，那代码就高度耦合在了一起。万一有一天不需要发短信了，或者新加了一个自动发货服务，订单系统的研发就得整天去改代码重新发版；更别提如果哪天「发积分服务」挂了报错，甚至会连累整个订单支付流程跟着失败。<br>
+　　引入 MQ 后，整个逻辑就变了。订单系统付完款，它只需要对着 MQ 丢一句话（发一条消息）：「用户A支付成功了」，后面的非核心流程就可以交给各个消费者处理了。后续不管有几个子系统关心这件事，它们自己去订阅 MQ 就好了，哪怕以后新加再多依赖服务，订单系统通常不需要逐个增加远程调用。不过，事件的字段和含义仍然要与下游约定好，消息发送也要有可靠性保障。这样就降低了系统之间的直接依赖，下游暂时故障也不会马上拖住主流程。<br></p>
+<h4 id="异步提速">异步提速
+</h4><p><img src="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261228003.png"
+	width="2008"
+	height="969"
+	srcset="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261228003_hu2629237094694951585.png 480w, /p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261228003_hu11744514420626545451.png 1024w"
+	loading="lazy"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="207"
+		data-flex-basis="497px"
+	
+></p>
+<p>　　紧接上面的例子，如果要串行调用发短信、加积分等等这么多非核心流程，哪怕每个接口只用 200 毫秒，多个接口加起来，就会拉长用户在页面等待的时间，疯狂转圈圈，体验极差。<br>
+　　有了 MQ，主流程其实只需要把状态改掉，然后往 MQ 里抛一条消息（具体耗时取决于网络和消息确认配置），立刻就可以给前端响应 恭喜你支付成功 了。像发短信、加积分这种「不是非得在这零点几秒内完成」的操作，完全可以让系统在后台顺着 MQ 慢慢执行，这样前台接口的响应时间就大幅缩短了。<br></p>
+<h4 id="削峰填谷">削峰填谷
+</h4><p><img src="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261228004.png"
+	width="2086"
+	height="839"
+	srcset="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261228004_hu17831666532075211172.png 480w, /p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261228004_hu14476725244865548195.png 1024w"
+	loading="lazy"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="248"
+		data-flex-basis="596px"
+	
+></p>
+<p><img src="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261228005.png"
+	width="2064"
+	height="576"
+	srcset="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261228005_hu3523832307175865952.png 480w, /p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261228005_hu17732412447448419531.png 1024w"
+	loading="lazy"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="358"
+		data-flex-basis="860px"
+	
+></p>
+<p>　　使用了 MQ 之后，限制消费消息的速度为 1000，这样一来，高峰期产生的数据势必会被积压在 MQ 中，高峰就被 削 掉了，但是因为消息积压，在高峰期过后的一段时间内，消费消息的速度还是会维持在 1000，直到消费完积压的消息，这就叫做 填谷 。使用 MQ 后，可以提高系统稳定性。<br></p>
+<p>　　假设通过压测，知道底层数据库每秒能够处理一两千个这类请求。但是一旦搞促销、秒杀，瞬间如果有两万个请求涌进来，如果直接打到数据库上，数据库就可能被压垮，出现响应变慢、超时甚至不可用。这个时候，MQ 就扮演了一个极其关键的 蓄水池 或者 排队区 的作用。<br>
+　　这两万个瞬时狂暴请求过来，统一先扔进 MQ 里暂存着。然后后端的订单处理程序，根据自己数据库真实的抗压能力，平稳地、以一秒钟一两千个的速度，慢慢从 MQ 里往外拉任务来消化。这就像游乐场门口的蛇形排队通道，把瞬间爆发的流量洪峰（削峰），分散到了后续慢慢处理（填谷）。这样把短时间的流量峰值分散到后续处理。不过，MQ 只能缓冲短时高峰，如果流量长期高于消费能力，消息仍然会持续积压，还需要限流、扩容和容量保护。<br></p>
+<h3 id="消息队列的劣势">消息队列的劣势
+</h3><p>　　1、系统可用性降低<br>
+　　2、系统复杂度提高<br>
+　　3、一致性问题<br></p>
+<h4 id="系统可用性降低">系统可用性降低
+</h4><p>　　系统引入的外部依赖越多，系统稳定性越差。<br>
+　　一旦 MQ 宕机，就会对业务造成影响。如何保证 MQ 的高可用？<br></p>
+<h4 id="系统复杂度提高">系统复杂度提高
+</h4><p>　　MQ 的加入大大增加了系统的复杂度，以前系统间是同步的远程调用，现在是通过 MQ 进行异步调用。<br>
+　　如何保证消息没有被重复消费？怎么处理消息丢失情况？那么保证消息传递的顺序性？<br></p>
+<h4 id="一致性问题">一致性问题
+</h4><p>　　A 系统处理完业务，通过 MQ 给 B、C、D 三个系统发消息数据，如果 B 系统、C 系统处理成功，D 系统处理失败。如何保证消息数据处理的一致性？<br></p>
+<h3 id="消息队列怎么选型">消息队列怎么选型？
+</h3><p>RabbitMQ：<br>
+　　erlang 语言实现，万级数据吞吐量，处理速度 us 级，主从架构<br></p>
+<p>RocketMQ：<br>
+　　java 语言实现，十万级数据吞吐量，处理速度 ms 级，分布式架构，功能强大，扩展性强<br></p>
+<p>kafka：<br>
+　　scala 语言实现，十万级数据吞吐量，处理速度 ms 级，分布式架构，功能较少，应用于大数据较多<br></p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th style="text-align:center">维度</th>
+<th style="text-align:left">RabbitMQ</th>
+<th style="text-align:left">RocketMQ</th>
+<th style="text-align:left">Kafka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">核心模型</td>
+<td style="text-align:left">Exchange 把消息路由到 Queue</td>
+<td style="text-align:left">Topic 下划分消息队列，支持多种业务消息</td>
+<td style="text-align:left">Topic 下划分 Partition，按日志追加存储</td>
+</tr>
+<tr>
+<td style="text-align:center">比较擅长</td>
+<td style="text-align:left">灵活路由、任务分发</td>
+<td style="text-align:left">订单、支付等业务事件，事务消息、延迟消息</td>
+<td style="text-align:left">日志采集、行为数据、流式处理</td>
+</tr>
+<tr>
+<td style="text-align:center">顺序性</td>
+<td style="text-align:left">队列有入队顺序，处理顺序还要控制消费者并发和重投</td>
+<td style="text-align:left">按队列或消息组保证局部顺序，取决于版本和消费方式</td>
+<td style="text-align:left">分区内有序，跨分区不保证</td>
+</tr>
+<tr>
+<td style="text-align:center">重试方式</td>
+<td style="text-align:left">通过 nack、重投、死信等机制组合设计</td>
+<td style="text-align:left">提供消费重试和死信机制</td>
+<td style="text-align:left">通常由应用或消费框架设计重试流程</td>
+</tr>
+<tr>
+<td style="text-align:center">消息回溯</td>
+<td style="text-align:left">普通队列确认后消息会被删除；Streams 是另一种模型</td>
+<td style="text-align:left">保留期内可以重置消费进度</td>
+<td style="text-align:left">保留期内可以按 offset 重新消费</td>
+</tr>
+<tr>
+<td style="text-align:center">选型重点</td>
+<td style="text-align:left">路由规则、队列类型、可靠投递</td>
+<td style="text-align:left">业务特性、客户端版本、部署模式</td>
+<td style="text-align:left">分区规划、吞吐、保留时间、流处理生态</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="rocketmq">RocketMQ
+</h2><h3 id="工作原理">工作原理
+</h3>
+</section>
+
+
+    <footer class="article-footer">
+    
+
+    
+</footer>
+
+
+    
+</article>
+
+    
+
+    
+
+     
+    
+        
+    <script
+    src="https://giscus.app/client.js"
+    data-repo="CY1218-coder/hugo-main"
+    data-repo-id="R_kgDOVtOxDg"
+    data-category="Announcements"
+    data-category-id="DIC_kwDOVtOxDs4DOkNQ"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="dark_dimmed"
+    data-lang="zh-CN"
+    crossorigin="anonymous"
+    async
+></script>
+<script>
+    function setGiscusTheme(theme) {
+        let giscus = document.querySelector("iframe.giscus-frame");
+        if (giscus) {
+            giscus.contentWindow.postMessage(
+                {
+                    giscus: {
+                        setConfig: {
+                            theme: theme,
+                        },
+                    },
+                },
+                "https://giscus.app"
+            );
+        }
+    }
+
+    (function () {
+        addEventListener("message", (e) => {
+            if (event.origin !== "https://giscus.app") return;
+            handler();
+        });
+        window.addEventListener("onColorSchemeChange", handler);
+
+        function handler() {
+            if (document.documentElement.dataset.scheme === "light") {
+                setGiscusTheme('dark_dimmed');
+            } else {
+                setGiscusTheme('dark_dimmed');
+            }
+        }
+    })();
+</script>
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+        2026 CY1218-coder
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.26.0">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+                
+                >
+            </script><script type="text/javascript" src="/ts/main.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>
