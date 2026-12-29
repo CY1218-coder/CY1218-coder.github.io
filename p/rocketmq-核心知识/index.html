@@ -10,7 +10,7 @@
 <meta property='og:description' content="MQ概述 什么是消息队列？ Message Queue（消息队列），是在消息的传输过程中保存消息的容器。多用于分布式系统之间进行通信。 队列：数据结构的一种，特">
 <meta property='og:url' content='https://CY1218-coder.github.io/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/'>
 <meta property='og:site_name' content='CY1218-coder'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-12-28T10:10:00&#43;08:00'/><meta property='article:modified_time' content='2026-12-28T21:08:29&#43;08:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-12-28T10:10:00&#43;08:00'/><meta property='article:modified_time' content='2026-12-29T16:08:50&#43;08:00'/>
 <meta name="twitter:title" content="RocketMQ 核心知识">
 <meta name="twitter:description" content="MQ概述 什么是消息队列？ Message Queue（消息队列），是在消息的传输过程中保存消息的容器。多用于分布式系统之间进行通信。 队列：数据结构的一种，特">
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -270,7 +270,28 @@
     <li><a href="#rocketmq">RocketMQ</a>
       <ol>
         <li><a href="#工作原理">工作原理</a></li>
-        <li><a href="#简单生产者和消费者的编写">简单生产者和消费者的编写</a></li>
+        <li><a href="#生产者和消费者">生产者和消费者</a>
+          <ol>
+            <li><a href="#简单生产者和消费者的编写">简单生产者和消费者的编写</a></li>
+            <li><a href="#单生产者多消费者onetomany">单生产者多消费者（OneToMany）</a></li>
+            <li><a href="#多生产者多消费者manytomany">多生产者多消费者（ManyToMany）</a></li>
+          </ol>
+        </li>
+        <li><a href="#消息类别">消息类别</a>
+          <ol>
+            <li><a href="#同步消息">同步消息</a></li>
+            <li><a href="#异步消息">异步消息</a></li>
+            <li><a href="#单向消息">单向消息</a></li>
+            <li><a href="#延时消息">延时消息</a></li>
+            <li><a href="#批量消息">批量消息</a></li>
+          </ol>
+        </li>
+        <li><a href="#消息过滤">消息过滤</a>
+          <ol>
+            <li><a href="#按照-tag-过滤">按照 tag 过滤</a></li>
+            <li><a href="#按照-sql-过滤">按照 SQL 过滤</a></li>
+          </ol>
+        </li>
       </ol>
     </li>
   </ol>
@@ -337,7 +358,7 @@
 
 
 
-                <time class="article-time--modified" datetime="2026-12-28T21:08:29&#43;08:00">最后更新于 2026-12-28</time>
+                <time class="article-time--modified" datetime="2026-12-29T16:08:50&#43;08:00">最后更新于 2026-12-29</time>
             </div>
         
 
@@ -550,8 +571,9 @@
 　　某一个 topic 的消息可以存放在多台机器上，假设 topic A 的消息分成两部分，一部分在 Broker1 上，一部分在 Broker2 上，这是由命名服务器规定的，命名服务器指定好 Broker1 存 topic A 和 topic B的消息，Broker2 存 topic A 的另一部分消息和 topic C的消息。<br>
 　　此时生产者想发一个 topic A 的消息，先向命名服务器寻求 Broker IP，命名服务器一看，现在 topic A 在 Broker1 和 Broker2 上都存着，并且 Broker1 的 topic A 比较空闲，因此让生产者往 Broker1 上边发，命名服务器就把 Broker1 的地址给到了生产者，生产者就会直接连到 Broker1 上，把消息存到 topicA 下面。<br></p>
 <p>　　总结：RocketMQ 为两部分，分别是 命名服务器集群 和 消息服务器集群。<br></p>
-<h3 id="简单生产者和消费者的编写">简单生产者和消费者的编写
-</h3><p>简单生产者</p>
+<h3 id="生产者和消费者">生产者和消费者
+</h3><h4 id="简单生产者和消费者的编写">简单生产者和消费者的编写
+</h4><p>简单生产者</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -688,6 +710,331 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
 </span></span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="单生产者多消费者onetomany">单生产者多消费者（OneToMany）
+</h4><p><img src="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229001.png"
+	width="1932"
+	height="965"
+	srcset="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229001_hu17646835707300418357.png 480w, /p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229001_hu345666804042459071.png 1024w"
+	loading="lazy"
+	
+		alt="CLUSTERING（负载均衡模式）"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="200"
+		data-flex-basis="480px"
+	
+></p>
+<p><img src="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229002.png"
+	width="1932"
+	height="964"
+	srcset="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229002_hu4523531618768755232.png 480w, /p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229002_hu11482623503411134712.png 1024w"
+	loading="lazy"
+	
+		alt="BROADCASTING（广播模式）"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="200"
+		data-flex-basis="480px"
+	
+></p>
+<p><img src="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229003.png"
+	width="1932"
+	height="957"
+	srcset="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229003_hu6672005167348390395.png 480w, /p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229003_hu16726104200630130173.png 1024w"
+	loading="lazy"
+	
+		alt="Consumer1、2、3 都存在的情况？"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="201"
+		data-flex-basis="484px"
+	
+></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-Java" data-lang="Java"><span class="line"><span class="cl"><span class="c1">// 如何让 同组的 Consumer1、Consumer2 都要都收到全部的 10 条消息呢？</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// 只需要把负载均衡模式改为广播模式。</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// 消息的消费模式，默认使用的是 CLUSTERING（负载均衡模式）</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">consumer</span><span class="p">.</span><span class="na">setMessageModel</span><span class="p">(</span><span class="n">MessageModel</span><span class="p">.</span><span class="na">CLUSTERING</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// 设置为 BROADCASTING（广播模式）</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">consumer</span><span class="p">.</span><span class="na">setMessageModel</span><span class="p">(</span><span class="n">MessageModel</span><span class="p">.</span><span class="na">BROADCASTING</span><span class="p">);</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="多生产者多消费者manytomany">多生产者多消费者（ManyToMany）
+</h4><h3 id="消息类别">消息类别
+</h3><h4 id="同步消息">同步消息
+</h4><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-Java" data-lang="Java"><span class="line"><span class="cl"><span class="c1">// 发送结束后立马得到并且打印输出</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">SendResult</span><span class="w"> </span><span class="n">sendResult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">producer</span><span class="p">.</span><span class="na">send</span><span class="p">(</span><span class="n">message</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">sendResult</span><span class="p">);</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>特征：即时性较强，重要的消息，且必须有回执的消息，例如短信，通知（转账成功）<br></p>
+<p><img src="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229004.png"
+	width="1914"
+	height="543"
+	srcset="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229004_hu14155945680510120937.png 480w, /p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229004_hu1521262797352192950.png 1024w"
+	loading="lazy"
+	
+		alt="同步消息"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="352"
+		data-flex-basis="845px"
+	
+></p>
+<h4 id="异步消息">异步消息
+</h4><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-Java" data-lang="Java"><span class="line"><span class="cl"><span class="c1">// 发送结束后先执行业务，之后才得到结果</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">producer</span><span class="p">.</span><span class="na">send</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SendCallback</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// 表示成功返回结果</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nd">@Override</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onSuccess</span><span class="p">(</span><span class="n">SendResult</span><span class="w"> </span><span class="n">sendResult</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">sendResult</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// 表示发送消息失败</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nd">@Override</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onException</span><span class="p">(</span><span class="n">Throwable</span><span class="w"> </span><span class="n">throwable</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">throwable</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">});</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&#34;消息发完了，做业务逻辑去了！&#34;</span><span class="p">);</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>特征：即时性较弱，但需要有回执的消息，例如订单中的某些信息<br></p>
+<p><img src="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229005.png"
+	width="1988"
+	height="538"
+	srcset="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229005_hu4507676974839416828.png 480w, /p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229005_hu15893823380691754135.png 1024w"
+	loading="lazy"
+	
+		alt="异步消息"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="369"
+		data-flex-basis="886px"
+	
+></p>
+<h4 id="单向消息">单向消息
+</h4><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-Java" data-lang="Java"><span class="line"><span class="cl"><span class="c1">// 单向消息，返回值是 void</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">producer</span><span class="p">.</span><span class="na">sendOneway</span><span class="p">(</span><span class="n">message</span><span class="p">);</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>特征：不需要有回执的消息，例如日志类消息<br></p>
+<p><img src="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229006.png"
+	width="1984"
+	height="548"
+	srcset="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229006_hu9842984603749209690.png 480w, /p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229006_hu8431721369173520615.png 1024w"
+	loading="lazy"
+	
+		alt="单向消息"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="362"
+		data-flex-basis="868px"
+	
+></p>
+<h4 id="延时消息">延时消息
+</h4><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-Java" data-lang="Java"><span class="line"><span class="cl"><span class="c1">// 设置当前消息的延时效果：延迟 30s</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">msg</span><span class="p">.</span><span class="na">setDelayTimeLevel</span><span class="p">(</span><span class="n">4</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">SendResult</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">producer</span><span class="p">.</span><span class="na">send</span><span class="p">(</span><span class="n">msg</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&#34;返回结果：&#34;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">result</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// 目前支持的消息时间</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">messageDelayLevel</span><span class="w"> </span><span class="o">=</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="s">&#34;1s 5s 10s 30s 1m 2m 3m 4m 5m 6m 7m 8m 9m 10m 20m 30m 1h 2h&#34;</span><span class="p">;</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>特征：消息发送时并不直接发送到消息服务器，而是根据设定的等待时间到达，起到延时到达的缓冲作用<br></p>
+<p><img src="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229007.png"
+	width="1984"
+	height="548"
+	srcset="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229007_hu7951873372651842191.png 480w, /p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229007_hu16930481973267305994.png 1024w"
+	loading="lazy"
+	
+		alt="延时消息"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="362"
+		data-flex-basis="868px"
+	
+></p>
+<h4 id="批量消息">批量消息
+</h4><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-Java" data-lang="Java"><span class="line"><span class="cl"><span class="n">List</span><span class="o">&lt;</span><span class="n">Message</span><span class="o">&gt;</span><span class="w"> </span><span class="n">msgList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">Message</span><span class="o">&gt;</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">Message</span><span class="w"> </span><span class="n">msg1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Message</span><span class="p">(</span><span class="s">&#34;topic1&#34;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;hello rocketmq1&#34;</span><span class="p">).</span><span class="na">getBytes</span><span class="p">(</span><span class="s">&#34;UTF-8&#34;</span><span class="p">));</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">Message</span><span class="w"> </span><span class="n">msg2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Message</span><span class="p">(</span><span class="s">&#34;topic1&#34;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;hello rocketmq2&#34;</span><span class="p">).</span><span class="na">getBytes</span><span class="p">(</span><span class="s">&#34;UTF-8&#34;</span><span class="p">));</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">Message</span><span class="w"> </span><span class="n">msg3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Message</span><span class="p">(</span><span class="s">&#34;topic1&#34;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;hello rocketmq3&#34;</span><span class="p">).</span><span class="na">getBytes</span><span class="p">(</span><span class="s">&#34;UTF-8&#34;</span><span class="p">));</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">msgList</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">msg1</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">msgList</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">msg2</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">msgList</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">msg3</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">SendResult</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">producer</span><span class="p">.</span><span class="na">send</span><span class="p">(</span><span class="n">msgList</span><span class="p">);</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>特征：一次发送多条消息，节约网络开销<br></p>
+<p><img src="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229008.png"
+	width="1984"
+	height="548"
+	srcset="/p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229008_hu12545457252264685582.png 480w, /p/rocketmq-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86/20261229008_hu12481385427728903981.png 1024w"
+	loading="lazy"
+	
+		alt="批量消息"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="362"
+		data-flex-basis="868px"
+	
+></p>
+<p>注意点：<br>
+　　1、这些批量消息应该有相同的 topic<br>
+　　2、相同的 waitStoreMsgOK<br>
+　　3、不能是延时消息<br>
+　　4、消息内容总长度不超过 4M<br></p>
+<p>消息内容总长度包含如下：<br>
+　　topic（字符串字节数）<br>
+　　body（字节数组长度）<br>
+　　消息追加的属性（key 与 value 对应字符串字节数）<br>
+　　日志（固定 20 字节）<br></p>
+<h3 id="消息过滤">消息过滤
+</h3><h4 id="按照-tag-过滤">按照 tag 过滤
+</h4><p>生产者</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-Java" data-lang="Java"><span class="line"><span class="cl"><span class="n">Message</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Message</span><span class="p">(</span><span class="s">&#34;topic1&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;tag2&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="na">getBytes</span><span class="p">(</span><span class="s">&#34;UTF-8&#34;</span><span class="p">));</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>消费者</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-Java" data-lang="Java"><span class="line"><span class="cl"><span class="c1">// 接收消息的时候，除了制定topic，还可以指定接收的tag，* 代表任意tag</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">consumer</span><span class="p">.</span><span class="na">subscribe</span><span class="p">(</span><span class="s">&#34;topic1&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;tag1 || tag2&#34;</span><span class="p">);</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="按照-sql-过滤">按照 SQL 过滤
+</h4><p>生产者</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-Java" data-lang="Java"><span class="line"><span class="cl"><span class="n">Message</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Message</span><span class="p">(</span><span class="s">&#34;topic2&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;vip&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="na">getBytes</span><span class="p">(</span><span class="s">&#34;UTF-8&#34;</span><span class="p">));</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// 消息追加属性</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">message</span><span class="p">.</span><span class="na">putUserProperty</span><span class="p">(</span><span class="s">&#34;name&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;Jack&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">message</span><span class="p">.</span><span class="na">putUserProperty</span><span class="p">(</span><span class="s">&#34;age&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;22&#34;</span><span class="p">);</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>消费者</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-Java" data-lang="Java"><span class="line"><span class="cl"><span class="c1">// 使用消息选择器来过滤对应的属性，语法格式为类SQL语法</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">consumer</span><span class="p">.</span><span class="na">subscribe</span><span class="p">(</span><span class="s">&#34;topic2&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">MessageSelector</span><span class="p">.</span><span class="na">bySql</span><span class="p">(</span><span class="s">&#34;age &gt;= 18&#34;</span><span class="p">));</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>注意：SQL 过滤需要依赖服务器的功能支持，在 broker.conf 配置文件中添加对应的功能项，并开启对应功能，之后再重启 Broker<br></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="n">enablePropertyFilter</span> <span class="o">=</span> <span class="kc">true</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div>
 </section>
