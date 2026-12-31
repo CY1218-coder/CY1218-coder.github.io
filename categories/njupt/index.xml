@@ -41,7 +41,7 @@
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;期末考试日期：2026-12-27&lt;/p&gt;
+&lt;p&gt;期末考试日期：2026-12-27（闭卷）&lt;/p&gt;
 &lt;p&gt;期末卷面构成：填空题（30分）、计算题（48分）、证明题（22分）&lt;/p&gt;
 &lt;h3 id=&#34;填空题&#34;&gt;填空题
 &lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/%E5%8D%97%E4%BA%AC%E9%82%AE%E7%94%B5%E5%A4%A7%E5%AD%A6%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95/20261229001.png&#34;
@@ -1376,7 +1376,7 @@
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;期末考试日期：2026-12-27&lt;/p&gt;
+&lt;p&gt;期末考试日期：2026-12-27（闭卷）&lt;/p&gt;
 &lt;p&gt;期末卷面构成：选择（20分）、判断（10分）、简答（50分）、算法设计（20分）&lt;/p&gt;
 &lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/%E5%8D%97%E4%BA%AC%E9%82%AE%E7%94%B5%E5%A4%A7%E5%AD%A6%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95/20261230026.png&#34;
 	width=&#34;408&#34;
@@ -1435,6 +1435,106 @@
 	
 &gt;&lt;/p&gt;
 &lt;hr&gt;
+&lt;h2 id=&#34;计算机通信与网络&#34;&gt;计算机通信与网络
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:center&#34;&gt;课程性质&lt;/th&gt;
+&lt;th style=&#34;text-align:center&#34;&gt;课程编号&lt;/th&gt;
+&lt;th style=&#34;text-align:center&#34;&gt;课程名称&lt;/th&gt;
+&lt;th style=&#34;text-align:center&#34;&gt;课程类别&lt;/th&gt;
+&lt;th style=&#34;text-align:center&#34;&gt;学分&lt;/th&gt;
+&lt;th style=&#34;text-align:center&#34;&gt;学年&lt;/th&gt;
+&lt;th style=&#34;text-align:center&#34;&gt;学期&lt;/th&gt;
+&lt;th style=&#34;text-align:center&#34;&gt;授课教师&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:center&#34;&gt;选修&lt;/td&gt;
+&lt;td style=&#34;text-align:center&#34;&gt;1008018&lt;/td&gt;
+&lt;td style=&#34;text-align:center&#34;&gt;计算机通信与网络&lt;/td&gt;
+&lt;td style=&#34;text-align:center&#34;&gt;学位专业课&lt;/td&gt;
+&lt;td style=&#34;text-align:center&#34;&gt;2.0&lt;/td&gt;
+&lt;td style=&#34;text-align:center&#34;&gt;2026&lt;/td&gt;
+&lt;td style=&#34;text-align:center&#34;&gt;第一学期&lt;/td&gt;
+&lt;td style=&#34;text-align:center&#34;&gt;刘婷婷&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;期末考试日期：2027-01-06（开卷）&lt;/p&gt;
+&lt;p&gt;期末卷面构成：简答题（10’×4=40分）、综合题（10’×2=20分）、分析题（10’×2=20分）、讨论题（20’×1=20分）&lt;/p&gt;
+&lt;p&gt;考试注意事项：参考书和资料不多于2本。&lt;/p&gt;
+&lt;h3 id=&#34;计算机通信与网络考试大纲202701&#34;&gt;《计算机通信与网络》考试大纲（2027.01）
+&lt;/h3&gt;&lt;p&gt;第一章 概述&lt;br&gt;
+　　理解网络体系结构的概念（包括协议、服务的概念，协议三要素的名称及含义）&lt;br&gt;
+　　掌握 OSI/RM 体系结构中每一层的名称和主要功能&lt;br&gt;
+　　理解 TCP/IP 体系结构中每一层的名称和主要功能&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;第二章 数据通信技术基础&lt;br&gt;
+　　掌握数据通信系统技术指标的计算（包括传信率、传码率、时延、带宽及其利用率）&lt;br&gt;
+　　理解传输技术（包括基带传输、频带传输、模拟数据传输、数字数据传输技术）&lt;br&gt;
+　　理解多路复用技术概念（包括分类以及各种复用技术在实际中的应用）&lt;br&gt;
+　　掌握三种交换技术原理和时延计算（包括电路交换、报文交换和分组交换）&lt;br&gt;
+　　掌握差错控制的原理，汉明距离概念，汉明距离和纠错检错的关系&lt;br&gt;
+　　掌握汉明码和 CRC 发送方校验码的计算方法以及接收方的差错检测过程&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;第三章 局域网与广域网&lt;br&gt;
+　　掌握 CSMA/CD 协议（包括以太网的帧结构、工作原理以及争用期、最短帧长度等参数之间的关系、设置以太网帧的最短长度和最大长度的理由）&lt;br&gt;
+　　理解冲突域共享和广播域共享的区别&lt;br&gt;
+　　理解以太网交换机转发帧的过程（包括直通交换、存储转发和无碎片直通三种 MAC 帧转发方式及其特点）&lt;br&gt;
+　　了解高速以太网和虚拟局域网&lt;br&gt;
+　　了解广域网概念（包括 FR 技术、ATM 技术）&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;第四章 因特网与网络互连技术&lt;br&gt;
+　　掌握 IP 数据报格式中关键字段的含义并能够进行分析（包括报文解析和含义判断，分片的计算）&lt;br&gt;
+　　理解 ARP 协议的作用及其工作原理（包括 IP 地址和 MAC 地址的关系）&lt;br&gt;
+　　掌握子网技术（包括传统子网划分技术、CIDR 地址块的分配、路由聚合技术）&lt;br&gt;
+　　理解因特网路由选择协议的工作原理（包括 RIP 和 OSPF 的工作原理）&lt;br&gt;
+　　了解高性能路由器体系结构与关键技术&lt;br&gt;
+　　理解专用 IP 地址的概念，以及专用 IP 转换应用（包括 VPN、NAT）&lt;br&gt;
+　　理解传输层基本概念（包括端口、套接字和五元组的概念以及彼此之间的关系）&lt;br&gt;
+　　掌握 UDP 与 QUIC 协议的基本概念，加密建连握手优化，以及解决重传歧义的技术&lt;br&gt;
+　　掌握 TCP（包括基本特点、报文格式分析、可靠传输、连接管理、流量控制、拥塞控制）&lt;br&gt;
+　　了解各种网络应用（包括 DNS、FTP、SMTP 和 POP、WWW、DHCP 等协议基本原理）&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;第五章 无线网络和移动网络&lt;br&gt;
+　　理解无线局域网数据链路层协议 CSMA/CA（包括基本原理、802.11 协议 MAC 层）&lt;br&gt;
+　　了解移动通信网的发展、现状和趋势，LTE 网络与互联网的连接&lt;br&gt;
+　　理解移动 IP 的概念和特点（包括三角路由问题和相关解决策略）&lt;br&gt;
+　　掌握无人机通信协议的概念，无人机控制协议的要求&lt;br&gt;
+　　了解最新的无人机协议的原理、通信流程，以及三大最新协议的对比&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;第六章 网络控制机制和 QoS&lt;br&gt;
+　　了解滑动窗口流量控制方法的工作原理&lt;br&gt;
+　　理解流量控制工作过程（包括停止—等待协议、连续 ARQ 协议、选择 ARQ 协议）&lt;br&gt;
+　　理解拥塞控制基本概念和思路，流量控制和拥塞控制的区别&lt;br&gt;
+　　掌握端到端拥塞控制算法（包括源算法和链路算法的区别和联系）&lt;br&gt;
+　　理解 QoS 的基本框架（包括分组级、往返时间级、会话级、长期的服务质量级别，以及采用的 QoS 技术）&lt;br&gt;
+　　理解 QoS 技术（包括集成服务和区分服务、常用分组调度算法）&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;第七章 新形态网络&lt;br&gt;
+　　理解物联网的概念和特点（包括物联网体系结构与协议、关键技术，与其他网络的融合）&lt;br&gt;
+　　了解物联网相关课题研究（结合自己的科研）&lt;br&gt;
+　　掌握云计算和边缘计算的概念和特点（包括云计算和边缘计算的原理与架构，云计算和边缘计算的优势，云计算与边缘计算融合）&lt;br&gt;
+　　了解云计算和边缘计算相关课题研究（结合自己的科研）&lt;br&gt;
+　　掌握数据中心网络的概念和特点（包括数据中心网络的原理、数据中心网络的安全技术）&lt;br&gt;
+　　了解数据中心网络的相关课题研究（结合自己的科研）&lt;br&gt;
+　　掌握空天地一体化网络的概念，天-空-地三层立体架构，以及发展趋势&lt;br&gt;
+　　掌握卫星链路总容量的计算方法，卫星通信的链路容量 ≈ [卫星总带宽 ÷ (1+α)] × log₂(调制阶数) × 编码率 × (1 - 开销率)&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;第八章 软件定义网络&lt;br&gt;
+　　掌握软件定义网络的基本概念（包括 SDN 基本概念、SDN 与传统网络的对比优势）&lt;br&gt;
+　　理解 SDN 的基本架构（包括控制平面和数据平面）&lt;br&gt;
+　　了解 SDN 的接口协议（包括 Openflow 协议原理）&lt;br&gt;
+　　掌握 Mininet 编程，基于 Python 构建 SDN 多数据中心网络拓扑&lt;br&gt;
+　　了解 SDN 的相关课题研究（结合自己的科研）&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;第九章 网络管理与网络安全&lt;br&gt;
+　　了解简单网络管理协议 SNMP（包括基本原理、工作机制和网络管理协议设计）&lt;br&gt;
+　　理解网络安全威胁因素（包括主动攻击和被动攻击的区别）&lt;br&gt;
+　　理解数字签名的原理（包括数字签名及其如何防止抵赖和伪造）&lt;br&gt;
+　　理解计算机网络高层安全的原理和相关技术&lt;br&gt;
+　　了解大模型垂直领域安全应用，以及 AI 对抗的相关技术（结合自己的科研）&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;第十章 IPv6 与新一代互联网&lt;br&gt;
+　　了解 IPv6 的背景和特点（包括 IPv6 的目标、现状和发展趋势）&lt;br&gt;
+　　理解 IPv6 的基本概念和协议内容，以及 IPv4 向 IPv6 的过渡方法&lt;br&gt;
+　　了解新一代互联网的体系结构和主要特征（结合自己的科研）&lt;br&gt;
+　　了解新一代互联网体系结构演进（结合自己的科研）&lt;br&gt;
+　　结合自己的研究课题，分析其在新一代通信网建设中的意义和作用&lt;br&gt;&lt;/p&gt;
+&lt;hr&gt;
 &lt;h2 id=&#34;跨文化与学术交流英语&#34;&gt;跨文化与学术交流英语
 &lt;/h2&gt;&lt;table&gt;
 &lt;thead&gt;
@@ -1464,7 +1564,7 @@
 &lt;/table&gt;
 &lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;%e5%9b%bd%e9%99%85%e5%ad%a6%e6%9c%af%e4%ba%a4%e6%b5%81%e8%8b%b1%e8%af%ad.pdf&#34; &gt;下载 国际学术交流英语PDF&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;%e8%b7%a8%e6%96%87%e5%8c%96%e4%ba%a4%e9%99%85%ef%bc%88%e5%bd%b1%e5%8d%b0%e6%94%b9%e7%bc%96%e7%89%88%ef%bc%89%e7%ac%ac9%e7%89%88.pdf&#34; &gt;下载 跨文化交际（影印改编版）第9版PDF&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;期末考试日期：2027-01-09&lt;/p&gt;
+&lt;p&gt;期末考试日期：2027-01-09（闭卷）&lt;/p&gt;
 &lt;p&gt;期末卷面构成：&lt;br&gt;
 　　一、定义选择题（1&amp;rsquo;×10 = 10分）（跨文化）&lt;br&gt;
 　　二、术语翻译（2&amp;rsquo;×5 = 10分）（学术交流）&lt;br&gt;
@@ -1510,7 +1610,7 @@
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;期末考试日期：2027-01-10&lt;/p&gt;
+&lt;p&gt;期末考试日期：2027-01-10（闭卷）&lt;/p&gt;
 &lt;p&gt;期末卷面构成：七道大题（100分）&lt;/p&gt;
 &lt;h3 id=&#34;2015-2016真题&#34;&gt;2015-2016真题
 &lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;https://CY1218-coder.github.io/p/%E5%8D%97%E4%BA%AC%E9%82%AE%E7%94%B5%E5%A4%A7%E5%AD%A6%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95/20261230001.png&#34;
@@ -1817,6 +1917,171 @@
 		data-flex-basis=&#34;580px&#34;
 	
 &gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;python科学计算&#34;&gt;Python科学计算
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:center&#34;&gt;课程性质&lt;/th&gt;
+&lt;th style=&#34;text-align:center&#34;&gt;课程编号&lt;/th&gt;
+&lt;th style=&#34;text-align:center&#34;&gt;课程名称&lt;/th&gt;
+&lt;th style=&#34;text-align:center&#34;&gt;课程类别&lt;/th&gt;
+&lt;th style=&#34;text-align:center&#34;&gt;学分&lt;/th&gt;
+&lt;th style=&#34;text-align:center&#34;&gt;学年&lt;/th&gt;
+&lt;th style=&#34;text-align:center&#34;&gt;学期&lt;/th&gt;
+&lt;th style=&#34;text-align:center&#34;&gt;授课教师&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:center&#34;&gt;选修&lt;/td&gt;
+&lt;td style=&#34;text-align:center&#34;&gt;1007034&lt;/td&gt;
+&lt;td style=&#34;text-align:center&#34;&gt;Python科学计算&lt;/td&gt;
+&lt;td style=&#34;text-align:center&#34;&gt;非学位必修课&lt;/td&gt;
+&lt;td style=&#34;text-align:center&#34;&gt;2.0&lt;/td&gt;
+&lt;td style=&#34;text-align:center&#34;&gt;2026&lt;/td&gt;
+&lt;td style=&#34;text-align:center&#34;&gt;第一学期&lt;/td&gt;
+&lt;td style=&#34;text-align:center&#34;&gt;聂建辉&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;期末考试日期：2027-01-10（开卷）&lt;/p&gt;
+&lt;p&gt;期末卷面构成：填空题（30分）、程序分析题（20分）、编程题（50分）&lt;/p&gt;
+&lt;h3 id=&#34;参考样卷&#34;&gt;参考样卷
+&lt;/h3&gt;&lt;h4 id=&#34;一填空题&#34;&gt;一、填空题
+&lt;/h4&gt;&lt;p&gt;1、Python 语句 &lt;code&gt;0.2 + 0.4 == 0.6&lt;/code&gt; 的结果是________，造成这种现象的原因是________。&lt;/p&gt;
+&lt;p&gt;2、Python 语句 &lt;code&gt;int(4.9)&lt;/code&gt; 的结果是________，要想实现四舍五入的取整可以使用________函数。&lt;/p&gt;
+&lt;p&gt;3、创建字符串时，如果其中包含引号，则应该使用________。&lt;/p&gt;
+&lt;p&gt;4、已知列表 &lt;code&gt;ls = [1, 2, 3, 4, 5, 6]&lt;/code&gt;，则 &lt;code&gt;ls[1:4]&lt;/code&gt; 的结果为________。&lt;br&gt;
+　　执行 &lt;code&gt;ls[2] = [&#39;a&#39;, &#39;b&#39;]&lt;/code&gt; 后，&lt;code&gt;print(ls)&lt;/code&gt; 的结果是________。&lt;/p&gt;
+&lt;p&gt;5、创建仅包含一个元素 10 的元组 t 的 Python 语句是________。&lt;/p&gt;
+&lt;p&gt;6、&lt;code&gt;import numpy as np&lt;/code&gt; 后，&lt;code&gt;a = np.array([[1, 2], [3, 4]])&lt;/code&gt;，则 &lt;code&gt;np.sum(a, axis=0)&lt;/code&gt; 的结果是________。&lt;/p&gt;
+&lt;p&gt;7、&lt;code&gt;import numpy as np&lt;/code&gt; 后，&lt;code&gt;np.array([1, 2, 3, 4]) == np.arange(2, 6)&lt;/code&gt; 的执行结果是________。&lt;/p&gt;
+&lt;p&gt;8、&lt;code&gt;import numpy as np&lt;/code&gt; 后，&lt;code&gt;a = np.array([-1, 0, 1])&lt;/code&gt;，&lt;code&gt;p = np.poly1d(a)&lt;/code&gt;，则 &lt;code&gt;p([0.1, 2])&lt;/code&gt; 的结果是________。 &lt;code&gt;p.deriv()&lt;/code&gt; 结果是________。&lt;/p&gt;
+&lt;p&gt;9、&lt;code&gt;import sympy as sp&lt;/code&gt; 后，创建一个符号数值 5 的语句为________。&lt;/p&gt;
+&lt;p&gt;10、在 sympy 中使用分母有理化方法进行表达式化简的函数名称是________。&lt;br&gt;
+　　&lt;code&gt;f = Function(&#39;f&#39;)&lt;/code&gt; 后，仅表示 f(x) 三阶导数的运算，而不返回具体结果的语句是________。&lt;/p&gt;
+&lt;h4 id=&#34;二程序分析题&#34;&gt;二、程序分析题
+&lt;/h4&gt;&lt;p&gt;1、写出以下程序的执行结果&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-Python&#34; data-lang=&#34;Python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;def&lt;/span&gt; &lt;span class=&#34;nf&#34;&gt;func&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;():&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;k&#34;&gt;global&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;x&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;x&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;2&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;y&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;7&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;ls&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;append&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;20&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;x&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;3&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;y&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;ls&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;30&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;50&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;func&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;()&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;print&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;x&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;y&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;print&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;ls&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;2、写出以下程序的执行结果&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-Python&#34; data-lang=&#34;Python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kn&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;copy&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;a&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;[[&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;a&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;s1&#34;&gt;&amp;#39;b&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;],&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;2&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;b&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;a&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;c&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;copy&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;copy&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;a&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;d&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;copy&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;deepcopy&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;a&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;a&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;append&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;([&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;3&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;4&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;])&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;a&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;3&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;append&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;5&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;print&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;a =&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;a&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;print&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;b =&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;b&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;print&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;c =&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;c&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;print&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;d =&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;d&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;3、写出以下程序的执行结果&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-Python&#34; data-lang=&#34;Python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;def&lt;/span&gt; &lt;span class=&#34;nf&#34;&gt;sum_series&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;n&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;):&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;k&#34;&gt;if&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;n&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;==&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        &lt;span class=&#34;k&#34;&gt;return&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;0&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;k&#34;&gt;else&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        &lt;span class=&#34;k&#34;&gt;return&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;n&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;+&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;sum_series&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;n&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;-&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;print&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;sum_series&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;5&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;))&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;4、写出以下程序的执行结果&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-Python&#34; data-lang=&#34;Python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kn&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;numpy&lt;/span&gt; &lt;span class=&#34;k&#34;&gt;as&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;np&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;a&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;np&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;array&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;([[&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;2&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;3&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;],&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;4&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;5&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;6&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]])&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;b&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;np&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;array&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;([[&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;7&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;8&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;9&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]])&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;c&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;a&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;+&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;b&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;print&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;c&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h4 id=&#34;三编程题&#34;&gt;三、编程题
+&lt;/h4&gt;&lt;p&gt;1、编写一个 Python 函数 &lt;code&gt;format_date(year, month, day)&lt;/code&gt;，接收年份、月份、日期三个整数作为输入，返回一个格式化的日期字符串 &lt;code&gt;&amp;quot;YYYY-MM-DD&lt;/code&gt;&amp;quot;。如果输入的月份或日期不在合理范围内，则返回 &lt;code&gt;&amp;quot;Invalid date&amp;quot;&lt;/code&gt;。如：&lt;code&gt;format_date(2024, 2, 25)&lt;/code&gt; 返回 &lt;code&gt;&amp;quot;2024-02-25&amp;quot;&lt;/code&gt;；&lt;code&gt;format_date(2023, 13, 1)&lt;/code&gt; 返回 &lt;code&gt;&amp;quot;Invalid date&amp;quot;&lt;/code&gt;；&lt;code&gt;format_date(2024, 2, 30)&lt;/code&gt; 也返回 &lt;code&gt;&amp;quot;Invalid date&amp;quot;&lt;/code&gt;（因为 2 月最多 29 天）。&lt;/p&gt;
+&lt;p&gt;2、一个弹簧系统由刚度矩阵 &lt;code&gt;K = [10, -2, -1; -1, 12, -5; -1, -5, 8]&lt;/code&gt; 描述，该矩阵表示三个质量点之间的连接。系统受到外力向量 &lt;code&gt;F = [10, 20, 15]&lt;/code&gt; 的作用。请分别用数值计算和符号计算方法，求线性方程组 &lt;code&gt;KX = F&lt;/code&gt; 的解，以找到位移向量 X。&lt;/p&gt;
+&lt;p&gt;3、用 matplotlib 绘制一个 1 行 2 列的图形，第一个子图中绘制 y=x² 的虚线图和散点图，x∈[-5,5]。x 轴、y 轴标题分别为 &amp;ldquo;x&amp;rdquo; 和 &amp;ldquo;y&amp;rdquo;；第二个子图中绘制数组 &lt;code&gt;[12, 42, 30, 60, 87, 99]&lt;/code&gt; 对应的饼图，并将第二个数据突出显示。&lt;/p&gt;
+&lt;p&gt;4、假设你正在开发一个图形管理系统，试编程实现如下功能：&lt;br&gt;
+　　（1）创建一个抽象基类 &lt;code&gt;Shape&lt;/code&gt;：&lt;br&gt;
+　　　　　① 编写构造函数，以接收图形的名称；&lt;br&gt;
+　　　　　② 设计两个抽象方法 &lt;code&gt;area()&lt;/code&gt; 和 &lt;code&gt;perimeter()&lt;/code&gt; 用作子类计算面积和周长的接口。&lt;br&gt;
+　　（2）创建 &lt;code&gt;Shape&lt;/code&gt; 的两个子类 &lt;code&gt;Circle&lt;/code&gt; 和 &lt;code&gt;Rectangle&lt;/code&gt;：&lt;br&gt;
+　　　　　① &lt;code&gt;Circle&lt;/code&gt; 类有一个构造函数 &lt;code&gt;__init__(self, radius)&lt;/code&gt;；&lt;br&gt;
+　　　　　② &lt;code&gt;Rectangle&lt;/code&gt; 类有一个构造函数 &lt;code&gt;__init__(self, width, height)&lt;/code&gt;；&lt;br&gt;
+　　　　　③ 两个类都应实现 &lt;code&gt;area()&lt;/code&gt; 和 &lt;code&gt;perimeter()&lt;/code&gt; 方法。&lt;br&gt;
+　　（3）在主程序中，创建一个 &lt;code&gt;Circle&lt;/code&gt; 对象 &lt;code&gt;circle&lt;/code&gt; 和一个 &lt;code&gt;Rectangle&lt;/code&gt; 对象 &lt;code&gt;rectangle&lt;/code&gt;，&lt;br&gt;
+　　　　　输出它们的名称、面积和周长。&lt;br&gt;&lt;/p&gt;
 &lt;hr&gt;
 </description>
         </item>
